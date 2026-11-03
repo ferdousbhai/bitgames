@@ -192,7 +192,20 @@ class NearbyLists {
  * bridge and restricts child navigation to this shipment with frame-src CSP;
  * the gateway's response policy constrains the game's own resource loads.
  */
-export function GameFrame({ gameId, src, title, className }: { gameId: string; src: string; title: string; className?: string }) {
+export function GameFrame({
+  gameId,
+  src,
+  title,
+  className,
+  talk = true,
+}: {
+  gameId: string
+  src: string
+  title: string
+  className?: string
+  /** Talking characters (TalkHost). Off on /admin, so Turnstile's script never runs on the page holding the admin key. */
+  talk?: boolean
+}) {
     const frame = useRef<HTMLIFrameElement | null>(null)
     const maxPlayers = useRef(4)
     const socket = useRef<WebSocket | null>(null)
@@ -395,7 +408,7 @@ export function GameFrame({ gameId, src, title, className }: { gameId: string; s
             </div>
           </div>
         )}
-        <TalkHost frame={frame} gameId={gameId} crowded={lobby.step === 'in-room'} />
+        {talk && <TalkHost frame={frame} gameId={gameId} crowded={lobby.step === 'in-room'} />}
         {lobby.step === 'in-room' && (
           <button
             type="button"

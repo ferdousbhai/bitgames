@@ -1,4 +1,4 @@
-import { secureDocument } from './server/security-headers'
+import { cspNonce, secureDocument } from './server/security-headers'
 import handler, { createServerEntry } from '@tanstack/react-start/server-entry'
 import { env } from 'cloudflare:workers'
 import { recheckLive } from './server/games-store'
@@ -86,13 +86,13 @@ async function handleNearby(request: Request, gameId: string): Promise<Response>
 }
 
 const entry = createServerEntry({
-  fetch(request) {
+  fetch(request, opts) {
     const { pathname } = new URL(request.url)
     const room = ROOM_PATH.exec(pathname)
     if (room) return handleRoom(request, room[1]!, room[2]!)
     const nearby = NEARBY_PATH.exec(pathname)
     if (nearby) return handleNearby(request, nearby[1]!)
-    return handler.fetch(request)
+    return handler.fetch(request, opts)
   },
 })
 
@@ -106,7 +106,9 @@ export default {
       if (!sameOrigin(request)) return Promise.resolve(new Response('Forbidden', { status: 403 }))
       return pathname === '/api/talk' ? handleTalk(request, ctx) : handleTalkPass(request)
     }
-    return Promise.resolve(entry.fetch(request)).then(secureDocument)
+    // Each page's inline scripts carry this nonce (router.tsx), and its CSP allows only them.
+    const nonce = cspNonce()
+    return Promise.resolve(entry.fetch(request, { context: { nonce } })).then((response) => secureDocument(response, nonce, new URL(request.url).origin))
   },
   /** Every few minutes: re-check one published game's files (see recheckLive). */
   scheduled(_controller: ScheduledController, _env: Env, ctx: ExecutionContext) {

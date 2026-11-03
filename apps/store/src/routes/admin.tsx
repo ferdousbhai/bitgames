@@ -99,6 +99,8 @@ function AdminPage() {
                 title={game.title}
                 src={versionBase(game.review_version!) + game.entry}
                 className="mt-4 aspect-video w-full overflow-hidden rounded-2xl bg-ink"
+                // No talking characters here: their Turnstile check must not run beside the admin key.
+                talk={false}
               />
               <p className="mt-3 text-sm text-ink-soft">
                 Before listing, check: gentle and happy, playable without reading, no losing that feels bad, no links, text input or

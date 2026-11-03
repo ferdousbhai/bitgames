@@ -1,4 +1,17 @@
 /**
+ * The wrapper's only script. A srcdoc frame inherits the store page's CSP, so
+ * the store allows exactly this text by its hash (see security-headers.ts).
+ */
+export const GAME_FRAME_SCRIPT = `
+const game = document.getElementById('game');
+addEventListener('message', (event) => {
+  if (event.source === game.contentWindow) parent.postMessage(event.data, '*');
+  else if (event.source === parent) game.contentWindow.postMessage(event.data, '*');
+});
+game.addEventListener('load', () => game.focus());
+`
+
+/**
  * CSP on the embedding document controls the child's navigations, including
  * location changes initiated by the game. The child's own response CSP alone
  * cannot constrain navigation to another document. This wrapper also works in
@@ -15,12 +28,5 @@ export function gameFrameDocument(src: string, origin: string): string {
 <style>html,body,iframe{margin:0;width:100%;height:100%;border:0;overflow:hidden}iframe{display:block}</style>
 </head><body>
 <iframe id="game" title="Game" src="${attribute(url.href)}" sandbox="allow-scripts allow-pointer-lock" allow="autoplay; gamepad *" referrerpolicy="no-referrer"></iframe>
-<script>
-const game = document.getElementById('game');
-addEventListener('message', (event) => {
-  if (event.source === game.contentWindow) parent.postMessage(event.data, '*');
-  else if (event.source === parent) game.contentWindow.postMessage(event.data, '*');
-});
-game.addEventListener('load', () => game.focus());
-</script></body></html>`
+<script>${GAME_FRAME_SCRIPT}</script></body></html>`
 }
