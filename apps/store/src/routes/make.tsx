@@ -82,7 +82,7 @@ function GrownUps() {
           </p>
           <CopyBox label="Creator key" value={key} />
           <CopyBox label="Recovery code — save separately" value={credentials!.recoveryCode} />
-          <p className="text-ink-soft">The recovery code restores access to the same games if you lose or revoke your key. A rotation replaces both credentials. If you lose both, this app cannot recover your games.</p>
+          <p className="text-ink-soft">The recovery code restores access to the same games if you lose or revoke your key. If you lose both, this app cannot recover your games.</p>
           <label className="block font-semibold" htmlFor="agent-client">Your coding agent</label>
           <select id="agent-client" value={client} onChange={e => setClient(e.target.value as typeof client)} className="rounded-xl border-2 border-sky bg-white px-4 py-2">
             <option value="claude">Claude Code</option><option value="codex">Codex</option><option value="other">Other MCP client</option>
@@ -169,7 +169,7 @@ function KeyManagement({ onCredentials }: { onCredentials: (value: { key: string
   }
   return <details className="mt-6 border-t-2 border-sky pt-4">
     <summary className="cursor-pointer text-lg font-semibold">Already have games? Recover, rotate or revoke your key</summary>
-    <p className="my-3 text-ink-soft">Enter your current creator key or saved recovery code. Creating a new key keeps all your games and immediately invalidates the old key and recovery code. Revoking a key stops agent access; keep your recovery code.</p>
+    <p className="my-3 text-ink-soft">Creating a new key keeps all your games and immediately invalidates the old key and recovery code. Revoking a key stops agent access; keep your recovery code.</p>
     <label htmlFor="management-credential" className="block font-semibold">Creator key or recovery code</label>
     <input id="management-credential" type="password" autoComplete="off" value={credential} onChange={e => setCredential(e.target.value)} className="my-2 w-full rounded-xl border-2 border-sky px-4 py-2" />
     <div className="flex flex-wrap gap-3">

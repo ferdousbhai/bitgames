@@ -17,7 +17,7 @@ function Hidden() {
   const games = data.filter((game) => hidden.includes(game.id))
   return <>
     <h1 className="mt-6 text-4xl font-bold">🙈 Hidden games</h1>
-    <p className="mt-2 mb-5 text-lg text-ink-soft">These games stay out of browsing, search and recommendations in this browser. Restore one to show it again.</p>
+    <p className="mt-2 mb-5 text-lg text-ink-soft">These games stay out of browsing, search and recommendations in this browser.</p>
     {games.length ? <ul className="grid gap-3 sm:grid-cols-2">{games.map((game) => <li key={game.id} className="flex items-center justify-between gap-3 rounded-3xl border-4 border-white bg-cloud p-4">
       <span className="text-xl font-bold">{game.emoji} {game.title}</span>
       <button type="button" aria-label={`Restore ${game.title}`} className="min-h-11 rounded-full bg-white px-4 py-2 font-semibold" onClick={() => updateGamePreference(game.id, 'restore')}>Restore</button>

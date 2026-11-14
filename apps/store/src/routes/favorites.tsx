@@ -17,7 +17,7 @@ function Favorites() {
   const games = data.filter((game) => favorites.includes(game.id) && !hidden.includes(game.id))
   return <>
     <h1 className="mt-6 text-4xl font-bold">❤️ Favorites</h1>
-    <p className="mt-2 mb-5 text-lg text-ink-soft">Tap a heart to save a game here. Your choices are saved in this browser.</p>
+    <p className="mt-2 mb-5 text-lg text-ink-soft">Your choices are saved in this browser.</p>
     {games.length ? <GameGrid games={games} /> : <Empty emoji="❤️">Your favorite games will appear here. Tap a heart on a game to get started!</Empty>}
     <Link to="/hidden" className="mt-8 inline-block rounded-full bg-cloud px-5 py-3 font-semibold">🙈 Hidden games</Link>
   </>
