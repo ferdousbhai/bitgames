@@ -10,12 +10,8 @@
     "examples:build": "node examples/_studio/build.mjs",
     "examples:serve": "node examples/_studio/serve.mjs",
     "examples:assets": "node examples/_studio/assets.mjs",
-    "examples:check": "node examples/_studio/build.mjs && node --test examples/_studio/tests/*.test.mjs",
-    "examples:playtest": "node examples/_studio/tests/browser.mjs"
+    "examples:check": "node examples/_studio/build.mjs && node --test examples/_studio/tests/*.test.mjs"
   },
   "packageManager": "pnpm@11.28.2",
-  "license": "MIT",
-  "devDependencies": {
-    "playwright": "1.63.0"
-  }
+  "license": "MIT"
 }

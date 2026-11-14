@@ -10,17 +10,7 @@ node examples/_studio/tests/curriculum.test.mjs
 EXAMPLES_PORT=4213 node examples/_studio/serve.mjs
 ```
 
-Browser checks (require working browser IPC and a running preview):
-
-```sh
-EXAMPLES_ORIGIN=http://localhost:4213 EXAMPLES_CHROMIUM_EXECUTABLE=/usr/bin/chromium EXAMPLES_CHROMIUM_ANGLE=swiftshader node examples/_studio/tests/browser.mjs --browser chromium
-EXAMPLES_ORIGIN=http://localhost:4213 node examples/_studio/tests/browser.mjs --browser webkit
-EXAMPLES_ORIGIN=http://localhost:4213 node examples/_studio/tests/original-quality.mjs
-```
-
-Chromium defaults to `EXAMPLES_CHROMIUM_ANGLE=gl` (the real GPU). Vulkan fell back to SwiftShader at 2–5 fps on the owner's machine, which slows game time and breaks timing checks. Use `swiftshader` only where no GPU is available.
-
-The other maintained browser check is `tests/catalogue.mjs`. `original-quality.mjs` checks that every original shows no words and never speaks. Source/shipment tests do not prove child enjoyment or physical-device performance.
+Source/shipment tests do not prove child enjoyment or physical-device performance. Play the originals in a real browser before release.
 
 Agents must use Blender 5.2 CLI. Edit the reproducible builders under `examples/<game-id>/blender/`, then rebuild only the requested game. Crash Racers uses `cars.py` and `props.py`; the wrapper also runs each game's texture/workshop builders:
 

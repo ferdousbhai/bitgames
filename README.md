@@ -115,7 +115,7 @@ The twelve original games remain after the generated batch was retired. Run `pnp
 - `pnpm examples:assets <game-id>` rebuilds only the selected original's assets with Blender CLI; `pnpm examples:build` packages the originals.
 - `pnpm examples:check` builds and validates the preserved games and tooling.
 
-[The studio guide](examples/_studio/README.md) covers editing, browser checks and asset rebuilds. [The handoff](docs/POLISH_HANDOFF.md) records the completed retirement and current quality bar.
+[The studio guide](examples/_studio/README.md) covers editing, local preview and asset rebuilds. [The handoff](docs/POLISH_HANDOFF.md) records the completed retirement and current quality bar.
 
 ## Crash Racers
 

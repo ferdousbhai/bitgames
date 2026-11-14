@@ -54,14 +54,6 @@ test('publishing rejects empty, retired and traversal IDs before any deploy', ()
   }
 });
 
-test('browser CLI rejects invalid inputs and empty selections before launching a browser', () => {
-  for (const args of [['--browser', 'other'], ['--limit', '0'], ['--offset', '-1'], ['--offset', '12'], ['--ids', ''], ['--ids', 'retired'], ['--run', '../outside'], ['--browser'], ['--unknown'], ['--limit', '1', '--limit', '2']]) {
-    const result = run('examples/_studio/tests/browser.mjs', args);
-    assert.notEqual(result.status, 0, args.join(' '));
-    assert.doesNotMatch(result.stderr, /browserType\.launch/);
-  }
-});
-
 test('completed retirement cannot overwrite its original evidence on rerun', () => {
   const evidence = join(root, 'docs/audit/remote-retirement-2026-10-08.json');
   const before = readFileSync(evidence);

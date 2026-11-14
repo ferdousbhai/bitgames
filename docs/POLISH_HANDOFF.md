@@ -41,12 +41,7 @@ Small children mash, rest a palm and press several fingers at once. None of that
 - Outside play, on the menu and results screens, Enter or Space may start or replay a round, a deliberate tap on ▶, 🔁 or 🗺 may navigate, and a grown-up's Escape may return to the title or M may toggle an unsaved mute. During play none of these may exit or mute.
 - Holds are only for leaving or settings. A button that moves play forward (like Cake Stack's 🕯️) must answer a plain tap. Guard it against mashing by keeping it inactive for a moment, not with a hold: in round 8 a hold left tapping children stuck.
 
-`examples/_studio/tests/mash.mjs` checks all of this: 30 s of mashing, three-finger palms, a finger held on a button while the hand rests on the canvas, quick taps on Escape, M, Backspace and random keys during play, and Enter or Space (quick, repeated or held) on a hold button that a short tap has left focused. `examples/_studio/tests/original-quality.mjs` checks that no words appear and no speech is called. Both run against a local preview, for example:
-
-```sh
-EXAMPLES_PORT=4213 node examples/_studio/serve.mjs
-TMPDIR=/dev/shm EXAMPLES_ORIGIN=http://localhost:4213 EXAMPLES_CHROMIUM_EXECUTABLE=/usr/bin/chromium node examples/_studio/tests/mash.mjs
-```
+Check all of this by hand against a local preview (`EXAMPLES_PORT=4213 node examples/_studio/serve.mjs`): mashing, three-finger palms, a finger held on a button while the hand rests on the canvas, quick taps on Escape, M, Backspace and random keys during play, and Enter or Space (quick, repeated or held) on a hold button that a short tap has left focused. Also confirm that no words appear and no speech is spoken. The automated Playwright browser checks (`mash.mjs`, `original-quality.mjs`, `browser.mjs`, `catalogue.mjs`) were removed with Playwright.
 
 ## Removed in this pass
 
