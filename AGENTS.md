@@ -50,3 +50,10 @@ pnpm --dir apps/store db:migrate:remote   # remote D1
 - `/llms.txt` and `/llms-full.txt` are store server routes (`src/routes/llms[.]txt.ts`, `src/server/llms.ts`) built per request from the listed games in D1 and the creator `GUIDE` in `src/server/guide.ts`; edit those sources, not a copy. There is no `robots.txt`.
 - WebMCP: `src/components/AgentTools.tsx` (mounted by `__root.tsx`) registers `list_games`, `open_game`, `show_page`, `set_game_preference` and `like_game` through `src/lib/webmcp.ts`, using the same collection, router and preference functions as the UI. Keep tools to player actions; creator and admin actions stay behind the MCP server and review API.
 - Code imported by client routes (e.g. `src/server/games.ts`) may touch `cloudflare:workers` only inside `createServerFn` handlers; put shared server-only helpers in a module the client never imports (e.g. `games-store.ts`), or the client build fails.
+
+## Cloudflare CLI
+
+Use the `cf` CLI for Cloudflare work in this repository: deploys, builds and their
+logs, secrets, D1, R2, Tunnels and network routes. Use Wrangler or the dashboard
+only where `cf` has no command for the task. Find commands with
+`cf cli search "<what you want to do>"`, then check `<command> --help`.
