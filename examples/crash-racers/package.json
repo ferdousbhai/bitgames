@@ -3,10 +3,9 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "deploy": "node bitgames.mjs && cf deploy"
+    "deploy": "node bitgames.mjs && cf deploy public"
   },
   "devDependencies": {
-    "cf": "1.0.0-beta.12",
-    "wrangler": "4.147.0"
+    "cf": "1.0.0-rc.6"
   }
 }

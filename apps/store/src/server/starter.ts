@@ -8,8 +8,8 @@
 import { GAME_CSP_HEADER } from '../lib/site.ts'
 import { isGameId } from './limits.ts'
 
-/** The `cf` and `wrangler` versions the project is known to deploy with. */
-export const DEPLOY_TOOLS = { cf: '1.0.0-beta.12', wrangler: '4.147.0' }
+/** The `cf` version the project is known to deploy with. */
+export const DEPLOY_TOOLS = { cf: '1.0.0-rc.6' }
 
 export const MANIFEST_FILE = 'bitgames.json'
 
@@ -28,7 +28,7 @@ export function starterProject(gameId: string): Record<string, string> {
         name: workerName(gameId),
         private: true,
         type: 'module',
-        scripts: { deploy: 'node bitgames.mjs && cf deploy' },
+        scripts: { deploy: 'node bitgames.mjs && cf deploy public' },
         devDependencies: DEPLOY_TOOLS,
       },
       null,
@@ -36,6 +36,7 @@ export function starterProject(gameId: string): Record<string, string> {
     )}\n`,
     'cloudflare.config.ts': `import { defineConfig } from "cf/config";
 
+// The game is plain static files in public/, which \`cf deploy public\` uploads as they are.
 // Each deploy is a new version with its own preview URL, which BitGames pins once it is reviewed.
 export default defineConfig({
   worker: {
@@ -43,13 +44,6 @@ export default defineConfig({
     compatibilityDate: "2026-10-01",
     previewUrls: true,
   },
-});
-`,
-    'wrangler.config.ts': `import { defineWranglerConfig } from "wrangler/experimental-config";
-
-// The game is plain static files in public/.
-export default defineWranglerConfig({
-  "assetsDirectory": "public"
 });
 `,
     'bitgames.mjs': `/**
@@ -78,7 +72,7 @@ for (const file of walk(root).sort()) {
 writeFileSync(join(root, '${MANIFEST_FILE}'), JSON.stringify({ files }, null, 2) + '\\n')
 console.log(\`${MANIFEST_FILE}: \${Object.keys(files).length} files\`)
 `,
-    '.gitignore': 'node_modules/\n.cloudflare/\n.wrangler/\npublic/bitgames.json\n',
+    '.gitignore': 'node_modules/\n.cloudflare/\npublic/bitgames.json\n',
     'public/_headers': `# BitGames plays the game in a sandboxed frame with no origin of its own, and
 # This policy protects direct previews on your own Cloudflare version URL.
 # BitGames playback supplies its own stricter policy through the verified file
