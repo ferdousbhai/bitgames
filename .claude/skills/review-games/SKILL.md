@@ -1,1 +1,0 @@
-../../../.agents/skills/review-games/SKILL.md
