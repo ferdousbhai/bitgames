@@ -1,3 +1,180 @@
+---
+lockfileVersion: '9.0'
+
+importers:
+
+  .:
+    configDependencies: {}
+    packageManagerDependencies:
+      pnpm:
+        specifier: 12.28.0
+        version: 12.28.0
+
+packages:
+
+  '@pnpm/exe.android-arm64@12.28.0':
+    resolution: {integrity: sha512-YGg2VpU/OGotgDmCPBJwIATmwiFJ8WEY1NHgX7dLampNvCbgTTOYV3FY7n39QP+bzcVB9N9yZomtWteKDapacA==}
+    cpu: [arm64]
+    os: [android]
+
+  '@pnpm/exe.android-x64@12.28.0':
+    resolution: {integrity: sha512-dg8ljKwZEVs9/y+tuoJY8C5EgzU72x6eRuHVy51H0YUB4txDlsodbUqS6u2Opho+lGhTjMPqGFWYTHQs8SikHg==}
+    cpu: [x64]
+    os: [android]
+
+  '@pnpm/exe.darwin-arm64@12.28.0':
+    resolution: {integrity: sha512-RjEfVMpuwwKiEImhtoRxooIlRxXtyklzyiIL7Dij/P2bAoj9bV6iyJCP4LjwFpUBFSwLxEKfxkDvONKZENDbxQ==}
+    cpu: [arm64]
+    os: [darwin]
+
+  '@pnpm/exe.darwin-x64@12.28.0':
+    resolution: {integrity: sha512-bqhVrmTkkD6SBFQVwmyBpavjotb2xHFY3cMJkOXt2E2Q+yluahfIxVlescBBSpUgknl6X/QHeTFskukMDjBUPw==}
+    cpu: [x64]
+    os: [darwin]
+
+  '@pnpm/exe.freebsd-x64@12.28.0':
+    resolution: {integrity: sha512-8vWbm8bqfVUOfRPAXXBPg2dgOSWpv9F4DUhY9USbEMmy2N2NOmM87IuGzdDl4pNtXGg7Icwm6oBtLWE9cC0+0g==}
+    cpu: [x64]
+    os: [freebsd]
+
+  '@pnpm/exe.linux-arm64-musl@12.28.0':
+    resolution: {integrity: sha512-uMQ0jc3pUo69gqV5Tl1k8MyImxxPdV+sinicJHRcNDkRG/DDdB1CyN8uV7C2B1zXG+k/qGviWD/d05XRljzzAg==}
+    cpu: [arm64]
+    os: [linux]
+    libc: [musl]
+
+  '@pnpm/exe.linux-arm64@12.28.0':
+    resolution: {integrity: sha512-YFAAb/yB0g2xKskSnBZzL2Vp9FO8vH/VjPCEU+X0tGdcSIeSYC6E69/gtMUO6P0iC3tP1g5zgKw+IKR9VAO1bg==}
+    cpu: [arm64]
+    os: [linux]
+    libc: [glibc]
+
+  '@pnpm/exe.linux-loong64@12.28.0':
+    resolution: {integrity: sha512-Fw8RYQhs4ngPIoA5rWpSx0HL3vhLDHa4YOyMLRkA4YMKm0+EAcQ+7J0aywB8kSMCPs5FyBlmZF/DXRPdmgWVRw==}
+    cpu: [loong64]
+    os: [linux]
+    libc: [glibc]
+
+  '@pnpm/exe.linux-ppc64@12.28.0':
+    resolution: {integrity: sha512-P865Vd0X4WRkjlwoUCGeCNRSwV/yknzCV8jRupNzBPkEn22ipWT1Q0fdTzw+wDtHTVWPtLNIW6tPUNMbEWylVQ==}
+    cpu: [ppc64]
+    os: [linux]
+    libc: [glibc]
+
+  '@pnpm/exe.linux-riscv64@12.28.0':
+    resolution: {integrity: sha512-Vyk9kfvKBMcx8Iik4YlcWBUwous4GkkfuiQWCqQZowCdenshB0Ih/ldd4By30SnO1aXUYbIC+4tpXj7kpAdHog==}
+    cpu: [riscv64]
+    os: [linux]
+    libc: [glibc]
+
+  '@pnpm/exe.linux-s390x@12.28.0':
+    resolution: {integrity: sha512-AedJmqZwM0ZJgz2X9AM00Gz/9wVSyCpClEGVKiO/w0FOrpT67SEQjViDOVA9Q/WGsKAnecVfVgyfgvTbmRBisw==}
+    cpu: [s390x]
+    os: [linux]
+    libc: [glibc]
+
+  '@pnpm/exe.linux-x64-musl@12.28.0':
+    resolution: {integrity: sha512-jo5Gg5DvgMuV8oZ+aViLZ0CSJjeYx+jqZPVste3+Tf82YD72QTYHQHIDNQpdHwEws6d9Y2GZRVO15+233JI0JQ==}
+    cpu: [x64]
+    os: [linux]
+    libc: [musl]
+
+  '@pnpm/exe.linux-x64@12.28.0':
+    resolution: {integrity: sha512-hzT0UVCGIcvN+1/kCLLmBXV0OU8xAtW7wCGEZYr+KHiotWBUIvxtLLxeuZ+lQ1RBdBxkeFn1DYSxRIR3B/PrJg==}
+    cpu: [x64]
+    os: [linux]
+    libc: [glibc]
+
+  '@pnpm/exe.netbsd-x64@12.28.0':
+    resolution: {integrity: sha512-W9UBoKVIA+2FlepxNkrk4ycQSo24N91VgLgp0fbblYPASXr0BBRp0gMKhEt3VW37yfAHMfq0KvS0dcrxpXj7kw==}
+    cpu: [x64]
+    os: [netbsd]
+
+  '@pnpm/exe.win32-arm64@12.28.0':
+    resolution: {integrity: sha512-HwQvaCN0fo3rr48CVIVKgVf43AOUzvh2xh+FrpBBMBziphLxbhilGBrUvUPQgONCf5kkjxONe3cl5rMY1dz20g==}
+    cpu: [arm64]
+    os: [win32]
+
+  '@pnpm/exe.win32-x64@12.28.0':
+    resolution: {integrity: sha512-JT4sRqf2wGGDoV7Fsnl3a7Oj4h76GIYTKFaRr0x/seikXAkc8S+wUI1OoXQLs+pps0kGiaU9/FUMRO3QrWFP3w==}
+    cpu: [x64]
+    os: [win32]
+
+  pnpm@12.28.0:
+    resolution: {integrity: sha512-Hb5zvDuXWpKAPLWLXmXnYawi5gmQ5rxbXYm3PfYW7sdKruX4MpDd1ij+wpiP6Gn7+4gRf2iiyGxdElvatzITaQ==}
+    engines: {node: '>=18'}
+    hasBin: true
+
+snapshots:
+
+  '@pnpm/exe.android-arm64@12.28.0':
+    optional: true
+
+  '@pnpm/exe.android-x64@12.28.0':
+    optional: true
+
+  '@pnpm/exe.darwin-arm64@12.28.0':
+    optional: true
+
+  '@pnpm/exe.darwin-x64@12.28.0':
+    optional: true
+
+  '@pnpm/exe.freebsd-x64@12.28.0':
+    optional: true
+
+  '@pnpm/exe.linux-arm64-musl@12.28.0':
+    optional: true
+
+  '@pnpm/exe.linux-arm64@12.28.0':
+    optional: true
+
+  '@pnpm/exe.linux-loong64@12.28.0':
+    optional: true
+
+  '@pnpm/exe.linux-ppc64@12.28.0':
+    optional: true
+
+  '@pnpm/exe.linux-riscv64@12.28.0':
+    optional: true
+
+  '@pnpm/exe.linux-s390x@12.28.0':
+    optional: true
+
+  '@pnpm/exe.linux-x64-musl@12.28.0':
+    optional: true
+
+  '@pnpm/exe.linux-x64@12.28.0':
+    optional: true
+
+  '@pnpm/exe.netbsd-x64@12.28.0':
+    optional: true
+
+  '@pnpm/exe.win32-arm64@12.28.0':
+    optional: true
+
+  '@pnpm/exe.win32-x64@12.28.0':
+    optional: true
+
+  pnpm@12.28.0:
+    optionalDependencies:
+      '@pnpm/exe.android-arm64': 12.28.0
+      '@pnpm/exe.android-x64': 12.28.0
+      '@pnpm/exe.darwin-arm64': 12.28.0
+      '@pnpm/exe.darwin-x64': 12.28.0
+      '@pnpm/exe.freebsd-x64': 12.28.0
+      '@pnpm/exe.linux-arm64': 12.28.0
+      '@pnpm/exe.linux-arm64-musl': 12.28.0
+      '@pnpm/exe.linux-loong64': 12.28.0
+      '@pnpm/exe.linux-ppc64': 12.28.0
+      '@pnpm/exe.linux-riscv64': 12.28.0
+      '@pnpm/exe.linux-s390x': 12.28.0
+      '@pnpm/exe.linux-x64': 12.28.0
+      '@pnpm/exe.linux-x64-musl': 12.28.0
+      '@pnpm/exe.netbsd-x64': 12.28.0
+      '@pnpm/exe.win32-arm64': 12.28.0
+      '@pnpm/exe.win32-x64': 12.28.0
+
+---
 lockfileVersion: '9.0'
 
 settings:
@@ -86,8 +263,8 @@ importers:
         version: 4.6.7
     devDependencies:
       '@cloudflare/vite-plugin':
-        specifier: beta
-        version: 2.0.0-rc.6(@types/node@26.6.11)(vite@8.4.2(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0))(workerd@1.20261127.1)
+        specifier: 2.0.1
+        version: 2.0.1(@types/node@26.6.11)(vite@8.4.2(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0))(workerd@1.20261207.1)
       '@types/node':
         specifier: ^26.6.11
         version: 26.6.11
@@ -101,8 +278,8 @@ importers:
         specifier: ^6.3.1
         version: 6.3.1(vite@8.4.2(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0))
       cf:
-        specifier: 1.0.0-rc.6
-        version: 1.0.0-rc.6(@types/node@26.6.11)
+        specifier: 1.0.0
+        version: 1.0.0(@types/node@26.6.11)
       esbuild:
         specifier: 0.28.2
         version: 0.28.2
@@ -116,74 +293,74 @@ importers:
   examples/balloon-pop:
     devDependencies:
       cf:
-        specifier: 1.0.0-rc.6
-        version: 1.0.0-rc.6(@types/node@26.6.11)
+        specifier: 1.0.0
+        version: 1.0.0(@types/node@26.6.11)
 
   examples/bumper-ducks:
     devDependencies:
       cf:
-        specifier: 1.0.0-rc.6
-        version: 1.0.0-rc.6(@types/node@26.6.11)
+        specifier: 1.0.0
+        version: 1.0.0(@types/node@26.6.11)
 
   examples/bunny-hop:
     devDependencies:
       cf:
-        specifier: 1.0.0-rc.6
-        version: 1.0.0-rc.6(@types/node@26.6.11)
+        specifier: 1.0.0
+        version: 1.0.0(@types/node@26.6.11)
 
   examples/cake-stack:
     devDependencies:
       cf:
-        specifier: 1.0.0-rc.6
-        version: 1.0.0-rc.6(@types/node@26.6.11)
+        specifier: 1.0.0
+        version: 1.0.0(@types/node@26.6.11)
 
   examples/crash-racers:
     devDependencies:
       cf:
-        specifier: 1.0.0-rc.6
-        version: 1.0.0-rc.6(@types/node@26.6.11)
+        specifier: 1.0.0
+        version: 1.0.0(@types/node@26.6.11)
 
   examples/dragon-glide:
     devDependencies:
       cf:
-        specifier: 1.0.0-rc.6
-        version: 1.0.0-rc.6(@types/node@26.6.11)
+        specifier: 1.0.0
+        version: 1.0.0(@types/node@26.6.11)
 
   examples/fish-pond:
     devDependencies:
       cf:
-        specifier: 1.0.0-rc.6
-        version: 1.0.0-rc.6(@types/node@26.6.11)
+        specifier: 1.0.0
+        version: 1.0.0(@types/node@26.6.11)
 
   examples/memory-match:
     devDependencies:
       cf:
-        specifier: 1.0.0-rc.6
-        version: 1.0.0-rc.6(@types/node@26.6.11)
+        specifier: 1.0.0
+        version: 1.0.0(@types/node@26.6.11)
 
   examples/paint-splash:
     devDependencies:
       cf:
-        specifier: 1.0.0-rc.6
-        version: 1.0.0-rc.6(@types/node@26.6.11)
+        specifier: 1.0.0
+        version: 1.0.0(@types/node@26.6.11)
 
   examples/penguin-bowling:
     devDependencies:
       cf:
-        specifier: 1.0.0-rc.6
-        version: 1.0.0-rc.6(@types/node@26.6.11)
+        specifier: 1.0.0
+        version: 1.0.0(@types/node@26.6.11)
 
   examples/rocket-garage:
     devDependencies:
       cf:
-        specifier: 1.0.0-rc.6
-        version: 1.0.0-rc.6(@types/node@26.6.11)
+        specifier: 1.0.0
+        version: 1.0.0(@types/node@26.6.11)
 
   examples/star-catcher:
     devDependencies:
       cf:
-        specifier: 1.0.0-rc.6
-        version: 1.0.0-rc.6(@types/node@26.6.11)
+        specifier: 1.0.0
+        version: 1.0.0(@types/node@26.6.11)
 
   packages/game-sdk:
     dependencies:
@@ -291,23 +468,14 @@ packages:
     resolution: {integrity: sha512-mE7CnaDw8d6YZeACu9N6OVAI/XJ0G4QmWGBfQ0jC+1UOvZheAwPeygLhDZ1sCce9lR4q/NuCfa4r6Jqs86Mgcg==}
     engines: {node: '>=6.9.0'}
 
-  '@cloudflare/build-output-utils@1.0.0-rc.4':
-    resolution: {integrity: sha512-r9hIXGl5df0T46gwCZB+IOj3cviIIPivBtAGoy+7xa2JhEXR2BiknPWx6eLG/SWs6SeYUK4EMUcFDHPqtTiuDg==}
+  '@cloudflare/build-output-utils@1.0.0':
+    resolution: {integrity: sha512-xhImRDZSyBr1KqzxipIo325NjysfaX9NMEqVX6FQmUc9N5iYb5U6zwv9IBigngzZNDgUCl0fbH3eHjjENUtGnA==}
 
-  '@cloudflare/build-output-utils@1.0.0-rc.5':
-    resolution: {integrity: sha512-ihE6nmW+1AfXZMOBOgpQHH6eZ/ccUvbVot5saX5kThkNAMciaR+8DekkCiJsdf7D8OsD4anxZzy0aGNwkrw64Q==}
+  '@cloudflare/config@1.0.0':
+    resolution: {integrity: sha512-Fhy/BF5n7LzJ3TPwFkZzfAa3yp+h0MasTJGW5aJVhL7M3NfdhJSEtUQHTFqxiAYRbnD+hClBes4WsLNsBj/oVQ==}
 
-  '@cloudflare/config@1.0.0-rc.4':
-    resolution: {integrity: sha512-/XMjR78UkEGL3ffbevmH6GTVrL5YtuX23ZHBm5t61CU1eAYUBj8MV4a/jSOPwQJTTSRm2WSNNSBOAxgE+H5R7A==}
-
-  '@cloudflare/config@1.0.0-rc.5':
-    resolution: {integrity: sha512-EJGL1OqAj4NZpAscupy8i+tOcYpjJI0WPCg3rAytBHKoV+DtrrOVgZZIq52fDj7k99AAdrw+J5KjPJYVfluKMg==}
-
-  '@cloudflare/runtime-types@0.1.34':
-    resolution: {integrity: sha512-aUZ7PV7X24GgwlVlB/4Li10WWYXD9KKBsyKwINygVh9GMFyrErOl1MBWbeVPH5eBlLiRTsvBv89mE8/MlxBfbw==}
-
-  '@cloudflare/runtime-types@0.1.35':
-    resolution: {integrity: sha512-8woz2QIwzW+XenRxBXcH/yPE6jNw/NGqzF8+O2NgYZextVp7E0tOgOqeA80ogh+UH5ccH75mXpAP6//DaNwdGg==}
+  '@cloudflare/runtime-types@1.0.1':
+    resolution: {integrity: sha512-bp9N6nG/odfqRDaXVoOS8EdlTQA/CF0ONL/gcOT22/HJbwYSFpsxgzswTIFEVLf6f0vjPimAINEg6lHB0QvaqA==}
 
   '@cloudflare/unenv-preset@2.16.2':
     resolution: {integrity: sha512-JBP1+Z7ZSNG/d4mRP+y8VC5dka3tZVMLEZRvS+rzQ4DGV1EoxRFQckcJTTkXbHSQiTj0DtNI01Zwb/V2fX0mvQ==}
@@ -318,71 +486,43 @@ packages:
       workerd:
         optional: true
 
-  '@cloudflare/vite-plugin@2.0.0-rc.6':
-    resolution: {integrity: sha512-Vd7Zn+LwTzdS9JrGDESzDV1z2znWxnGN7Bi08zKJXQwH6Jz7IGxEJg7R6vrDrpZ+dQhKMYVUhVcyhaNwqSlt5w==}
-    hasBin: true
+  '@cloudflare/vite-plugin@2.0.1':
+    resolution: {integrity: sha512-poLL49ztULqBqX7ANCNeLmc1KKTDkZao62Yz9i5puMEcJO7FitAV5u1WiROtb1eIi5GKJZEW81UFMsinEM/eAA==}
     peerDependencies:
       vite: ^7.0.0 || ^8.0.0
 
-  '@cloudflare/workerd-darwin-64@1.20261123.1':
-    resolution: {integrity: sha512-eHJEySbW8swWiAYYaOn4LdtHQEPfug9oetPATkaXbsYxjsMX+nfyJ16//2ghXws8npxA+ZJkt5RYpimFfVdgkQ==}
+  '@cloudflare/workerd-darwin-64@1.20261207.1':
+    resolution: {integrity: sha512-qu50Q/S1Mu0cNsMIyTWNkivDJGw/qtKDwAxAAFqtpDJg8Lkr89Ju+jTHA6t00h3YurWGlddAImvXZ0ULUWPCig==}
     engines: {node: '>=16'}
     cpu: [x64]
     os: [darwin]
 
-  '@cloudflare/workerd-darwin-64@1.20261127.1':
-    resolution: {integrity: sha512-7kDdqYmmWX8S/P9pE6ae9BFU807UjivLqtF2dzUGXIQVYEenY+S8zQcKtaRm9wzhkmq8ZYyIjm0XYW5SEc8kMg==}
-    engines: {node: '>=16'}
-    cpu: [x64]
-    os: [darwin]
-
-  '@cloudflare/workerd-darwin-arm64@1.20261123.1':
-    resolution: {integrity: sha512-rDj5iScvzFD/6/pk01GqyIWa78DOGYLf18WCNG4bzfw1Z+VE/pG8msAllduLh0F/1WGD/PYxXJn03CCeSQPOUw==}
+  '@cloudflare/workerd-darwin-arm64@1.20261207.1':
+    resolution: {integrity: sha512-cq+QaA2PwSBqY9EKo64Bol0L7pph5+qZb1vA4i/piMjRHZ02ZoQ0Xyg/Ta4cLvUkuuYeRHzrTfMiYIWgjU14RQ==}
     engines: {node: '>=16'}
     cpu: [arm64]
     os: [darwin]
 
-  '@cloudflare/workerd-darwin-arm64@1.20261127.1':
-    resolution: {integrity: sha512-mSgMwlIlMsfLfzWTUi3ngrahDb8P+TKTbtic4nvEJOnnYM1KtZNf8EfYQHtB2GVoXau79uK0UEdS+kAN0WItAg==}
-    engines: {node: '>=16'}
-    cpu: [arm64]
-    os: [darwin]
-
-  '@cloudflare/workerd-linux-64@1.20261123.1':
-    resolution: {integrity: sha512-hQs6svgH3YxdgKw7K0IVZ/gmeW49/z4UEHcxpsQHEa6Y2ZabUQef7YCI/BVcaCoHHp8p3cE/cziU3qh9ALIICw==}
+  '@cloudflare/workerd-linux-64@1.20261207.1':
+    resolution: {integrity: sha512-Qd+FSYICDSqzPAQZ0MZFD1zlItH9WFq8fA37sHAQeeqqk/wHF+1FFNHHpYooS7bep8UkYcRCWedI7Yv18ghXtQ==}
     engines: {node: '>=16'}
     cpu: [x64]
     os: [linux]
 
-  '@cloudflare/workerd-linux-64@1.20261127.1':
-    resolution: {integrity: sha512-/7c3pJfyn9tg38nXEzLqdZPTwWolhlVOVyBv85FoWSmMPC23eQsFunRQAgsWi1Os/h1a6n3505MAChgqYrpq7w==}
-    engines: {node: '>=16'}
-    cpu: [x64]
-    os: [linux]
-
-  '@cloudflare/workerd-linux-arm64@1.20261123.1':
-    resolution: {integrity: sha512-LLsuu+ZIcppjDNU4A9QGIbotqkiSXP2QF3HD9kCaateQUxB5GOJ6GRx+qKIu/1A+UBDKR3JutXpT9kKWe5PzEA==}
+  '@cloudflare/workerd-linux-arm64@1.20261207.1':
+    resolution: {integrity: sha512-Eu69QZ6Ul9Y2dLcNssadWDyQsQfYjmlRFD2FAIzaozyF6xGJJK2sRAWW9xUStnfRn48YswK04G5heCx3a4BKCA==}
     engines: {node: '>=16'}
     cpu: [arm64]
     os: [linux]
 
-  '@cloudflare/workerd-linux-arm64@1.20261127.1':
-    resolution: {integrity: sha512-x/MJ8Vd+Q9VamNtj3pFRJZdZc9r3HcSqOpU6XfhcOTFuQEpA9t/0/DWdP27NrzxKNdHV5139XYxUw+x/oGY/Kw==}
-    engines: {node: '>=16'}
-    cpu: [arm64]
-    os: [linux]
-
-  '@cloudflare/workerd-windows-64@1.20261123.1':
-    resolution: {integrity: sha512-/zl++/e/0JLMttdz4lUsCo58NaLKQZKancI2YPciaLH9iLHq6UOP2BQZt+dejGRrV9UxdpPYPHUYU9Km5PcALA==}
+  '@cloudflare/workerd-windows-64@1.20261207.1':
+    resolution: {integrity: sha512-0YR5+B8FxK+f6sM9XqSHB0mlS+51pCVfWnnX+wOk2rElwDjU/NbrMX6ftuRsBErup/nFnpQpqhgxGSR7o76oIA==}
     engines: {node: '>=16'}
     cpu: [x64]
     os: [win32]
 
-  '@cloudflare/workerd-windows-64@1.20261127.1':
-    resolution: {integrity: sha512-ebko9XaZy6iqDHLr4WH2dC01Hf8L8xQe2GxBwqdsUfAmhMPGbnk33GtvR5FFaae+CPCPiU/H2TY1WeJ8cNSKdQ==}
-    engines: {node: '>=16'}
-    cpu: [x64]
-    os: [win32]
+  '@cloudflare/workers-types@5.20261207.1':
+    resolution: {integrity: sha512-VTDKl/dJDuNCBNEu95D1CPEV+y69Ak3lFw2xdgVyv29zHjGPYJrPbVN0fKqtPx6rUUjOhWVcOOZhN9ieixLq3Q==}
 
   '@cspotcode/source-map-support@0.8.1':
     resolution: {integrity: sha512-IchNf6dN4tHoMFIn/7OE8LWZ19Y6q/67Bmf6vnGREv8RSbBVb9LPJxEcnwrcwX6ixSvaiGoomAUvu4YSxXrVgw==}
@@ -723,10 +863,6 @@ packages:
 
   '@jridgewell/remapping@2.3.5':
     resolution: {integrity: sha512-LI9u/+laYG4Ds1TDKSJW2YPrIlcVYOwi2fUC6xB43lueCjgxV4lffOCZCtYFiH6TNOX+tQKXx97T4IKHbhyHEQ==}
-
-  '@jridgewell/resolve-uri@3.1.2':
-    resolution: {integrity: sha512-bRISgCIjP20/tbWSPWMEi54QVPRZExkuD9lJL+UIxUKtwVJA8wW1Trb1jMs1RFXo1CBTNZ/5hpC9QvmKWdopKw==}
-    engines: {node: '>=6.0.0'}
 
   '@jridgewell/resolve-uri@3.1.3':
     resolution: {integrity: sha512-lhTtjtoEArWBjismtfS761S9Hlyn+nIZqOZVYoZ1Xn82PMNMVnk+jj/NhC4fAXGTs7ydONcJiR5vyQBTMDu27g==}
@@ -1196,6 +1332,9 @@ packages:
   '@types/ws@8.18.2':
     resolution: {integrity: sha512-67MQl+fpWKVTT1NYdnmo3U4sc/xPo/zQBncVnI74qmQa0z/b+1g6iYqNmGCPbxO+zz2aklb08a0oHfegiVd0/w==}
 
+  '@types/ws@8.5.10':
+    resolution: {integrity: sha512-vmQSUcfalpIq0R9q7uTo2lXs6eGIpt9wtnLdMv9LVpIjCA/+ufZRozlVoVelIYixx1ugCBKDhn89vnsEGOCx9A==}
+
   '@typescript/typescript-aix-ppc64@7.0.2':
     resolution: {integrity: sha512-MTKKkWB7p/0E9xi1d1tHtZ5PiLkGEMIq88pK2CubZjOsLtYTLqhgIgi6zepFa+9GHZ6h05NMCkQxGKiPXMxXtQ==}
     engines: {node: '>=16.20.0'}
@@ -1375,9 +1514,6 @@ packages:
     engines: {node: '>=6.0.0'}
     hasBin: true
 
-  blake3-wasm@2.1.5:
-    resolution: {integrity: sha512-F1+K8EbfOZE49dtoPtmxUQrpXaBIl3ICvasLh+nJta0xkz+9kF/7uet9fLnwKqhDrmj6g+6K3Tw9yQPUg2ka5g==}
-
   body-parser@2.4.0:
     resolution: {integrity: sha512-Ifk1KcLrxaGt1occQagQNFNNOqRt1LFuehEnHHzB8Z6cRgIxRU1TBaiIsUiCdA+gy5PL7Y1IX31DNKkRmxtXjQ==}
     engines: {node: '>=18'}
@@ -1402,8 +1538,8 @@ packages:
   caniuse-lite@1.0.30001832:
     resolution: {integrity: sha512-0KbDOsXFf/+Ix/qEevRwpAiXFlsOzDcLU0dJsM9uc8G4q+6lzuJ60mz0qZoRPmdXD4lrd6Vl5iC1fn1zw8Qgvw==}
 
-  cf@1.0.0-rc.6:
-    resolution: {integrity: sha512-w/L+DmEPrcOVJ9TrqtVJiZ2htnx+/fctGlDMrUZhuuEJSxayfc9QuEk2k3yaeXHPZIF5srovQLFxwB3YfVuwig==}
+  cf@1.0.0:
+    resolution: {integrity: sha512-sTyJsNgozO6yHI7l5U1pNdshUXbiHB/bsY7RgPp2Nxx5d3tAkKkyV25+Ql5bXIRw30y5ucX1UY+Sy5qCihmyFg==}
     engines: {node: ^22.23.0 || ^24.22.0 || ^26.12.0}
     hasBin: true
 
@@ -1795,17 +1931,8 @@ packages:
     resolution: {integrity: sha512-Lbgzdk0h4juoQ9fCKXW4by0UJqj+nOOrI9MJ1sSj4nI8aI2eo1qmvQEie4VD1glsS250n15LsWsYtCugiStS5A==}
     engines: {node: '>=18'}
 
-  miniflare@5.20261123.1-beta:
-    resolution: {integrity: sha512-o2a+xv6Ug144FgUJm7ciSWMiI7R0OH0svGCfqb1+6l9cUfZebc6YMWIK43PeyzWr3x6BLq2j4O9i8BsKk055oA==}
-    engines: {node: '>=22.12.0'}
-    peerDependencies:
-      kerberos: ^2.0.0
-    peerDependenciesMeta:
-      kerberos:
-        optional: true
-
-  miniflare@5.20261127.0-beta:
-    resolution: {integrity: sha512-Q1i2itrbIALM7mScS//+oLSUJVdmG8UFK74VkHWpU+/Gg8h+1ZCySHAvyXvehNBMdSMKoPSnhgv9WAnzz0EYeQ==}
+  miniflare@5.20261207.1:
+    resolution: {integrity: sha512-GnsYrwst8LwY15YjhY5T0+v/cZeLeSwXqlzqjbjluFjhIhuSFnFggaTEb5xBUX5Oa5zd2GZORSOiro114WRXkA==}
     engines: {node: '>=22.12.0'}
     peerDependencies:
       kerberos: ^2.0.0
@@ -2234,30 +2361,13 @@ packages:
     engines: {node: '>=20.11'}
     hasBin: true
 
-  workerd@1.20261123.1:
-    resolution: {integrity: sha512-2FifnvyeJeCgL9G9QbFqldSrkwMkiWt7VqXjA025H8I4vjMsSHUKTmZ6+72VbB8CJZct/gzm2u8o7ltuRaPOmw==}
-    engines: {node: '>=16'}
-    hasBin: true
-
-  workerd@1.20261127.1:
-    resolution: {integrity: sha512-0iiH4PRpbGnXCh9MWYczOWciw6d0ddFZ1W/I/W8qCRS2oZSNv6swptZ/n1U5pJRyrYaO9Eh6oo3Kc7+iPix4hg==}
+  workerd@1.20261207.1:
+    resolution: {integrity: sha512-vOuf9okxAHmCPuWjlH1sb/iM/1K/GWMOv9IKXujErf8fSoZ/Gt7MEHmTBG8cMQImEVECo4yd9jPfaCgm3lRZwA==}
     engines: {node: '>=16'}
     hasBin: true
 
   wrappy@1.0.2:
     resolution: {integrity: sha512-l4Sp/DRseor9wL6EvV2+TuQn63dMkPjZ/sp9XkghTEbV9KlPS1xUsZ3u7/IQO4wxtcFB4bgpQPRcR3QCvezPcQ==}
-
-  ws@8.21.0:
-    resolution: {integrity: sha512-Vsp28b7DRcimFQvrqu2Wek3z1iYxDCWqHYB8Qsnk/S4RfaCQzPGPyBNuVjJV3cd6UiKtUtp6sNM77gWvzcCH+g==}
-    engines: {node: '>=10.0.0'}
-    peerDependencies:
-      bufferutil: ^4.0.1
-      utf-8-validate: '>=5.0.2'
-    peerDependenciesMeta:
-      bufferutil:
-        optional: true
-      utf-8-validate:
-        optional: true
 
   ws@8.23.1:
     resolution: {integrity: sha512-1rzWDSN0NOi3tpwgHsQExjWRoKUGtjCkJ2gZRaaRtzhYLboMytOI9pj9PU7yCgY37auqdd4OyLofZDbkeuZmPA==}
@@ -2403,58 +2513,40 @@ snapshots:
       '@babel/helper-string-parser': 7.29.17
       '@babel/helper-validator-identifier': 7.29.17
 
-  '@cloudflare/build-output-utils@1.0.0-rc.4':
+  '@cloudflare/build-output-utils@1.0.0':
     dependencies:
-      '@cloudflare/config': 1.0.0-rc.4
+      '@cloudflare/config': 1.0.0
 
-  '@cloudflare/build-output-utils@1.0.0-rc.5':
-    dependencies:
-      '@cloudflare/config': 1.0.0-rc.5
-
-  '@cloudflare/config@1.0.0-rc.4':
+  '@cloudflare/config@1.0.0':
     dependencies:
       zod: 4.6.6
 
-  '@cloudflare/config@1.0.0-rc.5':
+  '@cloudflare/runtime-types@1.0.1(@types/node@26.6.11)':
     dependencies:
-      zod: 4.6.6
-
-  '@cloudflare/runtime-types@0.1.34(@types/node@26.6.11)':
-    dependencies:
-      miniflare: 5.20261123.1-beta(@types/node@26.6.11)
-      workerd: 1.20261123.1
+      miniflare: 5.20261207.1(@types/node@26.6.11)
+      workerd: 1.20261207.1
     transitivePeerDependencies:
       - '@types/node'
       - bufferutil
       - kerberos
       - utf-8-validate
 
-  '@cloudflare/runtime-types@0.1.35(@types/node@26.6.11)':
-    dependencies:
-      miniflare: 5.20261127.0-beta(@types/node@26.6.11)
-      workerd: 1.20261127.1
-    transitivePeerDependencies:
-      - '@types/node'
-      - bufferutil
-      - kerberos
-      - utf-8-validate
-
-  '@cloudflare/unenv-preset@2.16.2(unenv@2.0.0-rc.24)(workerd@1.20261127.1)':
+  '@cloudflare/unenv-preset@2.16.2(unenv@2.0.0-rc.24)(workerd@1.20261207.1)':
     dependencies:
       unenv: 2.0.0-rc.24
     optionalDependencies:
-      workerd: 1.20261127.1
+      workerd: 1.20261207.1
 
-  '@cloudflare/vite-plugin@2.0.0-rc.6(@types/node@26.6.11)(vite@8.4.2(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0))(workerd@1.20261127.1)':
+  '@cloudflare/vite-plugin@2.0.1(@types/node@26.6.11)(vite@8.4.2(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0))(workerd@1.20261207.1)':
     dependencies:
-      '@cloudflare/build-output-utils': 1.0.0-rc.5
-      '@cloudflare/config': 1.0.0-rc.5
-      '@cloudflare/runtime-types': 0.1.35(@types/node@26.6.11)
-      '@cloudflare/unenv-preset': 2.16.2(unenv@2.0.0-rc.24)(workerd@1.20261127.1)
-      miniflare: 5.20261127.0-beta(@types/node@26.6.11)
+      '@cloudflare/build-output-utils': 1.0.0
+      '@cloudflare/config': 1.0.0
+      '@cloudflare/runtime-types': 1.0.1(@types/node@26.6.11)
+      '@cloudflare/unenv-preset': 2.16.2(unenv@2.0.0-rc.24)(workerd@1.20261207.1)
+      miniflare: 5.20261207.1(@types/node@26.6.11)
       unenv: 2.0.0-rc.24
       vite: 8.4.2(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)
-      ws: 8.21.0
+      ws: 8.23.1
     transitivePeerDependencies:
       - '@types/node'
       - bufferutil
@@ -2462,35 +2554,22 @@ snapshots:
       - utf-8-validate
       - workerd
 
-  '@cloudflare/workerd-darwin-64@1.20261123.1':
+  '@cloudflare/workerd-darwin-64@1.20261207.1':
     optional: true
 
-  '@cloudflare/workerd-darwin-64@1.20261127.1':
+  '@cloudflare/workerd-darwin-arm64@1.20261207.1':
     optional: true
 
-  '@cloudflare/workerd-darwin-arm64@1.20261123.1':
+  '@cloudflare/workerd-linux-64@1.20261207.1':
     optional: true
 
-  '@cloudflare/workerd-darwin-arm64@1.20261127.1':
+  '@cloudflare/workerd-linux-arm64@1.20261207.1':
     optional: true
 
-  '@cloudflare/workerd-linux-64@1.20261123.1':
+  '@cloudflare/workerd-windows-64@1.20261207.1':
     optional: true
 
-  '@cloudflare/workerd-linux-64@1.20261127.1':
-    optional: true
-
-  '@cloudflare/workerd-linux-arm64@1.20261123.1':
-    optional: true
-
-  '@cloudflare/workerd-linux-arm64@1.20261127.1':
-    optional: true
-
-  '@cloudflare/workerd-windows-64@1.20261123.1':
-    optional: true
-
-  '@cloudflare/workerd-windows-64@1.20261127.1':
-    optional: true
+  '@cloudflare/workers-types@5.20261207.1': {}
 
   '@cspotcode/source-map-support@0.8.1':
     dependencies:
@@ -2701,8 +2780,6 @@ snapshots:
       '@jridgewell/gen-mapping': 0.3.13
       '@jridgewell/trace-mapping': 0.3.31
 
-  '@jridgewell/resolve-uri@3.1.2': {}
-
   '@jridgewell/resolve-uri@3.1.3': {}
 
   '@jridgewell/sourcemap-codec@1.6.0': {}
@@ -2714,7 +2791,7 @@ snapshots:
 
   '@jridgewell/trace-mapping@0.3.9':
     dependencies:
-      '@jridgewell/resolve-uri': 3.1.2
+      '@jridgewell/resolve-uri': 3.1.3
       '@jridgewell/sourcemap-codec': 1.6.0
 
   '@modelcontextprotocol/sdk@1.32.2(supports-color@10.2.2)(zod@4.6.7)':
@@ -3180,6 +3257,10 @@ snapshots:
     dependencies:
       '@types/node': 26.6.11
 
+  '@types/ws@8.5.10':
+    dependencies:
+      '@types/node': 26.6.11
+
   '@typescript/typescript-aix-ppc64@7.0.2':
     optional: true
 
@@ -3289,8 +3370,6 @@ snapshots:
 
   baseline-browser-mapping@2.11.43: {}
 
-  blake3-wasm@2.1.5: {}
-
   body-parser@2.4.0(supports-color@10.2.2):
     dependencies:
       bytes: 3.1.2
@@ -3327,13 +3406,12 @@ snapshots:
 
   caniuse-lite@1.0.30001832: {}
 
-  cf@1.0.0-rc.6(@types/node@26.6.11):
+  cf@1.0.0(@types/node@26.6.11):
     dependencies:
-      '@cloudflare/build-output-utils': 1.0.0-rc.4
-      '@cloudflare/config': 1.0.0-rc.4
-      '@cloudflare/runtime-types': 0.1.34(@types/node@26.6.11)
-      blake3-wasm: 2.1.5
-      miniflare: 5.20261123.1-beta(@types/node@26.6.11)
+      '@cloudflare/build-output-utils': 1.0.0
+      '@cloudflare/config': 1.0.0
+      '@cloudflare/runtime-types': 1.0.1(@types/node@26.6.11)
+      miniflare: 5.20261207.1(@types/node@26.6.11)
     transitivePeerDependencies:
       - '@types/node'
       - bufferutil
@@ -3687,27 +3765,17 @@ snapshots:
     dependencies:
       mime-db: 1.54.0
 
-  miniflare@5.20261123.1-beta(@types/node@26.6.11):
+  miniflare@5.20261207.1(@types/node@26.6.11):
     dependencies:
+      '@cloudflare/workers-types': 5.20261207.1
       '@cspotcode/source-map-support': 0.8.1
+      '@types/ws': 8.5.10
       sharp: 0.35.5(@types/node@26.6.11)
       undici: 7.30.2
-      workerd: 1.20261123.1
-      ws: 8.21.0
+      workerd: 1.20261207.1
+      ws: 8.23.1
       youch: 4.1.0-beta.10
-    transitivePeerDependencies:
-      - '@types/node'
-      - bufferutil
-      - utf-8-validate
-
-  miniflare@5.20261127.0-beta(@types/node@26.6.11):
-    dependencies:
-      '@cspotcode/source-map-support': 0.8.1
-      sharp: 0.35.5(@types/node@26.6.11)
-      undici: 7.30.2
-      workerd: 1.20261127.1
-      ws: 8.21.0
-      youch: 4.1.0-beta.10
+      zod: 4.6.6
     transitivePeerDependencies:
       - '@types/node'
       - bufferutil
@@ -4075,25 +4143,15 @@ snapshots:
 
   why-is-node-running@3.2.1: {}
 
-  workerd@1.20261123.1:
+  workerd@1.20261207.1:
     optionalDependencies:
-      '@cloudflare/workerd-darwin-64': 1.20261123.1
-      '@cloudflare/workerd-darwin-arm64': 1.20261123.1
-      '@cloudflare/workerd-linux-64': 1.20261123.1
-      '@cloudflare/workerd-linux-arm64': 1.20261123.1
-      '@cloudflare/workerd-windows-64': 1.20261123.1
-
-  workerd@1.20261127.1:
-    optionalDependencies:
-      '@cloudflare/workerd-darwin-64': 1.20261127.1
-      '@cloudflare/workerd-darwin-arm64': 1.20261127.1
-      '@cloudflare/workerd-linux-64': 1.20261127.1
-      '@cloudflare/workerd-linux-arm64': 1.20261127.1
-      '@cloudflare/workerd-windows-64': 1.20261127.1
+      '@cloudflare/workerd-darwin-64': 1.20261207.1
+      '@cloudflare/workerd-darwin-arm64': 1.20261207.1
+      '@cloudflare/workerd-linux-64': 1.20261207.1
+      '@cloudflare/workerd-linux-arm64': 1.20261207.1
+      '@cloudflare/workerd-windows-64': 1.20261207.1
 
   wrappy@1.0.2: {}
-
-  ws@8.21.0: {}
 
   ws@8.23.1: {}
 

@@ -12,6 +12,6 @@
     "examples:assets": "node examples/_studio/assets.mjs",
     "examples:check": "node examples/_studio/build.mjs && node --test examples/_studio/tests/*.test.mjs"
   },
-  "packageManager": "pnpm@11.28.2",
+  "packageManager": "pnpm@12.28.0",
   "license": "MIT"
 }

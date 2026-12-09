@@ -5,5 +5,5 @@ packages:
 allowBuilds:
   esbuild: true
   workerd: true
-# pnpm 11 holds back releases younger than a day by default; this workspace takes them.
+# pnpm otherwise holds back releases younger than a day; this workspace takes them.
 minimumReleaseAge: 0

@@ -6,6 +6,6 @@
     "deploy": "node bitgames.mjs && cf deploy public"
   },
   "devDependencies": {
-    "cf": "1.0.0-rc.6"
+    "cf": "1.0.0"
   }
 }
