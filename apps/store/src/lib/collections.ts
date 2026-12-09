@@ -27,14 +27,13 @@ export const gamesCollection = createCollection(
           const id = String(m.key)
           if ('likes' in m.changes) {
             const likes = await addLike({ data: { id } })
-            if (likes !== null) gamesCollection.utils.writeUpdate({ id, likes })
+            if (likes !== null) await gamesCollection.utils.writeUpdate({ id, likes })
           } else if ('plays' in m.changes) {
             const plays = await recordPlay({ data: { id } })
-            if (plays !== null) gamesCollection.utils.writeUpdate({ id, plays })
+            if (plays !== null) await gamesCollection.utils.writeUpdate({ id, plays })
           }
         }),
       )
-      return { refetch: false }
     },
   }),
 )
