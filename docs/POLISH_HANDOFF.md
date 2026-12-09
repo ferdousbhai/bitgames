@@ -54,9 +54,8 @@ Check all of this by hand against a local preview (`EXAMPLES_PORT=4213 node exam
 
 ## Remaining
 
-1. Store screens are changed but not committed or deployed. `PlayScreen.tsx`'s corner ✕ now follows the hold rule (keyboard still opens it at once), and the "Who's playing?" choice in `GameFrame.tsx` shows big 👫/🧒 pictures. They sit in the working tree beside separate unfinished store work (households, Google sign-in, talk, migration `0010_households.sql`) that isn't part of this pass, so they were left uncommitted. `GameFrame.tsx` mixes both.
-2. Passed games keep the reviewers' leftover ideas in `docs/polish/<game-id>.md`. They were deliberately not done after passing, because late mechanics changes made Bunny Hop and Cake Stack worse before.
-3. Not yet verified: sound by ear, physical iPads, and real two-device multiplayer through the store. Family play is the real test.
+1. Passed games keep the reviewers' leftover ideas in `docs/polish/<game-id>.md`. They were deliberately not done after passing, because late mechanics changes made Bunny Hop and Cake Stack worse before.
+2. Not yet verified: sound by ear, physical iPads, and real two-device multiplayer through the store. Family play is the real test.
 
 ## Environment notes
 

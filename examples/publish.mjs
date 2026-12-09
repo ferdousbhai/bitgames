@@ -1,7 +1,7 @@
 /**
  * Deploys example games to the Cloudflare account `cf` is logged in to, the
  * same way any creator deploys a BitGames game, and records each new version
- * URL in its game.json (which `pnpm --dir apps/store seed` lists in the store).
+ * URL in its game.json (which `pnpm --dir apps/store seed:remote` lists in the store).
  *
  *   node examples/publish.mjs crash-racers bunny-hop
  */

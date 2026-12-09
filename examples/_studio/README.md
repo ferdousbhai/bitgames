@@ -27,5 +27,3 @@ The workspace-pinned Cloudflare CLI is available without pnpm's external engine-
 ./scripts/cf auth login
 ./scripts/cf auth whoami
 ```
-
-Cloudflare authentication and the approved retirement are verified. All 89 target Worker names are absent; fourteen deployed Workers, fourteen store games and 220 versions were removed. See the handoff for evidence. Preserve the store, shared multiplayer resources, originals and unrelated projects.

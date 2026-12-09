@@ -1,6 +1,6 @@
 # Agent starting point
 
-Work on `main`, the canonical branch. All work previously on `master` is included in `main`.
+Work on `main`, the canonical branch.
 
 The catalogue is the twelve original games in `examples/`, plus games the owner releases from other repos (for example Talking Pals from the `games` repo). Make each of them excellent. Read [docs/POLISH_HANDOFF.md](docs/POLISH_HANDOFF.md) before editing examples, and keep it current when handing off. `docs/archive/` and `docs/audit/` are history only. Never recreate or republish retired games.
 
@@ -15,7 +15,7 @@ Lively, juicy play is welcome. Still avoid manipulative hooks: strobe flashing, 
 
 Agents must use **Blender CLI**, not the Blender GUI or Blender MCP, for asset generation, inspection renders, and rebuilds. Use Blender 5.2 and edit each original game’s reproducible builder under `examples/<game-id>/blender/`; never hand-edit shipped GLBs or generated runtime files.
 
-Choose assets in this order: reuse an existing suitable asset; check trusted libraries such as Poly Haven; adapt a library asset through Blender CLI; build custom when the educational shape, cohesive style, or browser budget warrants it. CLI use does not imply making everything from scratch. Keep simple adaptive counters, grids, and outlines in runtime geometry. For imported assets, record the source URL, licence, checksum, and reproducible adaptation steps; ship the optimized files locally. A library asset is useful only if adaptation costs less than creating a suitable small model.
+Choose assets in this order: reuse an existing suitable asset; check trusted libraries such as Poly Haven; adapt a library asset through Blender CLI; build custom when the shape, cohesive style, or browser budget warrants it. CLI use does not imply making everything from scratch. Keep simple adaptive counters, grids, and outlines in runtime geometry. For imported assets, record the source URL, licence, checksum, and reproducible adaptation steps; ship the optimized files locally. A library asset is useful only if adaptation costs less than creating a suitable small model.
 
 ```sh
 blender --version
