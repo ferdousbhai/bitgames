@@ -1,19 +1,12 @@
 node_modules
 .DS_Store
 dist
-dist-ssr
 *.local
 .env
-.nitro
 .tanstack
 .wrangler
-.output
-.vinxi
-__unconfig*
-todos.json
 
 .dev.vars*
-!.env.example
 
 # cf build output, local state and generated types (regenerate types with pnpm cf-typegen)
 .cloudflare
