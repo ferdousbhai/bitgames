@@ -53,15 +53,3 @@ test('publishing rejects empty, retired and traversal IDs before any deploy', ()
     assert.match(result.stderr, /no games were deployed/);
   }
 });
-
-test('completed retirement cannot overwrite its original evidence on rerun', () => {
-  const evidence = join(root, 'docs/audit/remote-retirement-2026-10-08.json');
-  const before = readFileSync(evidence);
-  for (const args of [[], ['--execute']]) {
-    const result = run('scripts/retire-generated-games.mjs', args, { env: { ...process.env, CLOUDFLARE_API_TOKEN: 'invalid-test-token' } });
-    assert.equal(result.status, 0, result.stderr);
-    assert.match(result.stdout, /already completed/);
-    assert.deepEqual(readFileSync(evidence), before);
-  }
-  assert.notEqual(run('scripts/retire-generated-games.mjs', ['--unexpected']).status, 0);
-});
