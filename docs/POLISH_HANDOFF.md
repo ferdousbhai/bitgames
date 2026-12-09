@@ -50,7 +50,7 @@ Check all of this by hand against a local preview (`EXAMPLES_PORT=4213 node exam
 - Paint Splash's colour-studio models and builders.
 - `tests/workshop-fallback.mjs`.
 
-`package-originals.mjs` now only writes manifests.
+`build.mjs` refreshes manifests with each game's own `bitgames.mjs`.
 
 ## Remaining
 

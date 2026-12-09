@@ -1,8 +1,11 @@
 // Package the protected originals; the retired generator cannot recreate games.
-import './package-originals.mjs';
+import { execFileSync } from 'node:child_process';
 import { readFileSync, writeFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import { originalIds } from './catalogue.mjs';
 const examples = new URL('../', import.meta.url);
+// Refresh each original's shipment manifest with its own bitgames.mjs, the script creators run.
+for (const id of originalIds) execFileSync(process.execPath, [fileURLToPath(new URL(`${id}/bitgames.mjs`, examples))], { stdio: ['ignore', 'ignore', 'inherit'] });
 const games = originalIds.map(id => {
   const game = JSON.parse(readFileSync(new URL(`${id}/game.json`, examples)));
   if (game.id !== id) throw new Error(`Mismatched game metadata: ${id}`);
