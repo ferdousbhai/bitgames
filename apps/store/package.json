@@ -17,7 +17,6 @@
   },
   "dependencies": {
     "@bitgames/game-sdk": "workspace:*",
-    "@bitgames/webrtc": "workspace:*",
     "@fontsource/fredoka": "5.3.0",
     "@modelcontextprotocol/sdk": "^1.31.0",
     "@tailwindcss/vite": "^4.1.18",
