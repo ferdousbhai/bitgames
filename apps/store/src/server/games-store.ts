@@ -134,7 +134,13 @@ export async function shipVersion(creatorId: string, gameId: string, source: { u
   ])
   requireChange(results[1]!)
   if (game.review_version) await env.DB.prepare("UPDATE game_versions SET decision = 'withdrawn' WHERE id = ? AND decision = 'pending'").bind(game.review_version).run()
-  return { checked: false, versionId: id, url: version.url, files: version.files, bytes: version.bytes, previewToken: game.preview_token }
+  // The store owner's own games skip review: the version just checked is listed at once.
+  const listed = await isTrusted(creatorId)
+  if (listed) await listSubmission(gameId, await findVersion(id, gameId), id, revision)
+  return { checked: false, versionId: id, url: version.url, files: version.files, bytes: version.bytes, previewToken: game.preview_token, listed }
+}
+async function isTrusted(creatorId: string) {
+  return Boolean((await env.DB.prepare('SELECT trusted FROM creators WHERE id = ?').bind(creatorId).first<{ trusted: number }>())?.trusted)
 }
 export async function withdrawVersion(creatorId: string, gameId: string, submissionId: string) {
   const game = await ownedGame(creatorId, gameId)
@@ -157,6 +163,10 @@ export async function approveVersion(gameId: string, submissionId: string, revis
   const stored = await findVersion(submissionId, gameId)
   const version = await checkVersion(stored.upstream_url)
   if (version.manifest !== stored.manifest_hash) throw new CreatorError('The submitted deployment changed. Send it back.')
+  await listSubmission(gameId, stored, submissionId, revision)
+}
+/** Lists a verified submission, provided the game is still at the given revision. */
+async function listSubmission(gameId: string, stored: Awaited<ReturnType<typeof findVersion>>, submissionId: string, revision: string) {
   const { sets, values } = infoSets(JSON.parse(stored.info_json))
   const newRevision = crypto.randomUUID()
   const now = Date.now()

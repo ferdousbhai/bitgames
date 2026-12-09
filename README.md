@@ -81,7 +81,7 @@ See [Codex MCP documentation](https://developers.openai.com/codex/mcp). Reconnec
 
 ## Reviewing games
 
-Review decides which shipped games are listed in the store. Ask Claude Code or Codex in this repository to “review the submitted games”. The shared [review-games skill](.agents/skills/review-games/SKILL.md) inspects source, plays pinned versions with the agent's browser tools, and approves or returns games with actionable feedback. Uncertain or untested games remain waiting.
+Review decides which shipped games are listed in the store. The store owner's own creator accounts skip it: a creator with `trusted = 1` (migration 0011, set by hand with `UPDATE creators SET trusted = 1 WHERE id = ?`) has each shipped version checked and listed at once, so only other people's games wait. Ask Claude Code or Codex in this repository to “review the submitted games”. The shared [review-games skill](.agents/skills/review-games/SKILL.md) inspects source, plays pinned versions with the agent's browser tools, and approves or returns games with actionable feedback. Uncertain or untested games remain waiting.
 
 Review uses a small CLI and authenticated JSON API at `/api/review`; it adds no MCP tools. Start the agent with `BITGAMES_ADMIN_KEY` set to the store's `ADMIN_KEY`. It talks to `https://bitgames.store`. Keep credentials in the environment, not command arguments.
 

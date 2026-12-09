@@ -149,3 +149,25 @@ it('the private link plays and is listed for its creator before, during and afte
     await assert.rejects(s.api.creatorGames('bg_' + 'x'.repeat(43)), /no longer valid/)
   } finally { s.close() }
 })
+
+it("the store owner's own games are listed as soon as they ship; everyone else's wait for review", async () => {
+  const s = await testStore()
+  try {
+    const waiting = await s.api.shipVersion(s.creatorId, s.game.id, { url: urls[0] })
+    assert.equal(waiting.listed, false)
+    assert.equal((await s.api.findForReview(s.game.id))?.status, 'review')
+    s.db.exec(`UPDATE creators SET trusted = 1 WHERE id = '${s.creatorId}'`)
+    const checked = await s.api.shipVersion(s.creatorId, s.game.id, { url: urls[1], checkOnly: true })
+    assert.equal(checked.checked, true)
+    assert.equal((await s.api.findForReview(s.game.id))?.review_version, waiting.versionId)
+    const shipped = await s.api.shipVersion(s.creatorId, s.game.id, { url: urls[1] })
+    assert.equal(shipped.listed, true)
+    const game = (await s.api.findForReview(s.game.id))!
+    assert.equal(game.status, 'public')
+    assert.equal(game.live, 1)
+    assert.equal(game.live_version, shipped.versionId)
+    assert.equal((await s.api.reviewStatus(s.game.id, shipped.versionId)).version?.decision, 'approved')
+    assert.equal((await s.api.reviewStatus(s.game.id, waiting.versionId)).version?.decision, 'withdrawn')
+    assert.equal((await s.api.listForReview(0, 200, 'waiting')).length, 0)
+  } finally { s.close() }
+})

@@ -61,14 +61,14 @@ export function createMcpServer(creatorId: string, origin: string) {
   }))
   server.registerTool('publish_game', {
     title: 'Validate or publish a version',
-    description: 'Pass either a deployed Cloudflare version url or a previous versionId from get_context to restore its files. checkOnly=true validates without changing playback, history or review. Otherwise the shipped files play immediately at the stable play link and request store review; the listed version stays until approval. The playback gateway allows only recorded files with matching hashes.',
+    description: 'Pass either a deployed Cloudflare version url or a previous versionId from get_context to restore its files. checkOnly=true validates without changing playback, history or review. Otherwise the shipped files play immediately at the stable play link and request store review; the listed version stays until approval. Games from accounts the store owner trusts are listed at once. The playback gateway allows only recorded files with matching hashes.',
     inputSchema: { gameId, url: z.string().url().optional(), versionId: z.string().uuid().optional(), checkOnly: z.boolean().default(false) },
     annotations: { destructiveHint: false, openWorldHint: true },
   }, ({ gameId: id, ...source }) => run(async () => {
     if (Boolean(source.url) === Boolean(source.versionId)) throw new CreatorError('Supply exactly one of url or versionId.')
     if (!(await env.SUBMIT_LIMITER.limit({ key: creatorId })).success) throw new CreatorError('Too many validations or publications. Wait a minute.')
     const result = await shipVersion(creatorId, id, source)
-    return result.checked ? { checked: true, upstreamUrl: result.url, files: result.files, bytes: result.bytes } : { checked: false, versionId: result.versionId, upstreamUrl: result.url, playUrl: previewUrl(origin, result.previewToken!), files: result.files, bytes: result.bytes, status: 'review' }
+    return result.checked ? { checked: true, upstreamUrl: result.url, files: result.files, bytes: result.bytes } : { checked: false, versionId: result.versionId, upstreamUrl: result.url, playUrl: previewUrl(origin, result.previewToken!), files: result.files, bytes: result.bytes, status: result.listed ? 'public' : 'review', listed: result.listed }
   }))
   server.registerTool('withdraw_submission', {
     title: 'Withdraw a submission',
