@@ -2,7 +2,7 @@
 
 Work on `main`, the canonical branch.
 
-The catalogue is the twelve original games in `examples/`, plus games the owner releases from other repos (for example Talking Pals from the `games` repo). Make each of them excellent. Read [docs/POLISH_HANDOFF.md](docs/POLISH_HANDOFF.md) before editing examples, and keep it current when handing off. `docs/archive/` and `docs/audit/` are history only. Never recreate or republish retired games.
+The catalogue is the twelve original games in `examples/`, plus games the owner releases from other repos (for example Talking Pals from the `games` repo). Make each of them excellent. Read [docs/POLISH_HANDOFF.md](docs/POLISH_HANDOFF.md) before editing examples, and keep it current when handing off. Never recreate or republish retired games.
 
 Fun comes first (owner direction, 2026-10-16). The earlier education passes made the games boring, and the owner's kids stopped enjoying them. Each game must make sense to a non-reading 3–8-year-old within seconds, without any instruction:
 - no quizzes, missions or learning tasks

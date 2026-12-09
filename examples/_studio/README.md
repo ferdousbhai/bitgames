@@ -1,6 +1,6 @@
 # BitGames example tooling
 
-The generated 89-game batch was retired with the owner's approval on 2026-10-08. Only the twelve original games remain; Splash Tank lives in a separate repository and is untouched. There is no catalogue-size target. See [the handoff](../../docs/POLISH_HANDOFF.md) and [wipe evidence](../../docs/audit/wipe-execution-2026-10-08.json).
+The generated 89-game batch was retired with the owner's approval on 2026-10-08. Only the twelve original games remain; Splash Tank lives in a separate repository and is untouched. There is no catalogue-size target. See [the handoff](../../docs/POLISH_HANDOFF.md).
 
 `catalogue.mjs` explicitly names the originals. `build.mjs` refreshes shipment manifests and rebuilds the local catalogue. It no longer generates games. The retired runtime, game designs, assets and generated-game builders are removed. Preserve the originals and start future work with one compelling child-tested prototype, rather than reskins or bulk releases.
 

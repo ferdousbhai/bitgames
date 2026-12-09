@@ -260,4 +260,4 @@ Playwright with Chromium `--use-angle=gl`, touch, `speechSynthesis.speak` stubbe
 
 - **2026-10-04:** a 3D toy-room game: Blender animals, cards and props, six boards (2–10 pairs), tappable toys and synthesized animal voices.
 - **2026-10-09 calm pass:** removed the idle card knocking, the praise banners and the confetti cannons. The win became one call at a time, with paws instead of stars.
-- **2026-10-09 to 10-11 learning phases:** added spoken names, the Sounds, Babies and Homes modes, look-alike twins, sleeping cradles, the animal book and adaptive next boards. All of it was removed in the fun pass above. The 2026-10-09 audit is in `AUDIT_2026-10-09.md`.
+- **2026-10-09 to 10-11 learning phases:** added spoken names, the Sounds, Babies and Homes modes, look-alike twins, sleeping cradles, the animal book and adaptive next boards. All of it was removed in the fun pass above.

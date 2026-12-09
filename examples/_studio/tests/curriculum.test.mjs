@@ -8,22 +8,14 @@ import { originalIds } from '../catalogue.mjs'
 import { DEFAULT_ROCKET, flops } from '../../rocket-garage/public/js/parts.js'
 
 const root = fileURLToPath(new URL('../..', import.meta.url))
-const wipe = JSON.parse(readFileSync(new URL('../../../docs/audit/proposed-wipe-2026-10-08.json', import.meta.url)))
-const protectedIds = [...wipe.protectedGameIds].sort()
-const retiredIds = wipe.games.map((game) => game.id)
+const protectedIds = [...originalIds].sort()
 const exampleIds = readdirSync(root).filter((id) => existsSync(join(root, id, 'game.json'))).sort()
 const readJson = (...parts) => JSON.parse(readFileSync(join(root, ...parts)))
 const MiB = 1024 * 1024
 
-test('the approved wipe preserves every original project and excludes all retired projects', () => {
-  assert.equal(protectedIds.length, 12, 'The approved scope protects twelve originals')
+test('the example projects are exactly the curated originals', () => {
   assert.equal(new Set(protectedIds).size, protectedIds.length)
-  assert.equal(retiredIds.length, 89, 'The approved retirement scope contains exactly eighty-nine projects')
-  assert.equal(new Set(retiredIds).size, retiredIds.length)
-  assert.ok(retiredIds.every((id) => !protectedIds.includes(id)))
   assert.deepEqual(exampleIds, protectedIds)
-  assert.deepEqual([...originalIds].sort(), protectedIds, 'Build inputs must match the protected originals')
-  for (const id of retiredIds) assert.ok(!existsSync(join(root, id)), `${id}: retired source directory remains`)
 })
 
 test('preserved originals retain usable metadata, entry points and local artwork', () => {
@@ -85,7 +77,6 @@ test('the built catalogue contains only protected originals with current metadat
   const catalogue = readJson('catalogue', 'games.json')
   assert.deepEqual(catalogue.map((game) => game.id).sort(), protectedIds)
   for (const game of catalogue) {
-    assert.ok(!retiredIds.includes(game.id), `${game.id}: retired listing`)
     assert.deepEqual(game, readJson(game.id, 'game.json'), `${game.id}: stale catalogue metadata`)
   }
 })
