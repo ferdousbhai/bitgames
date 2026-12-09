@@ -27,7 +27,7 @@ pnpm run deploy --secrets-file secrets.production.env   # ADMIN_KEY=... and TURN
 pnpm seed:remote   # optional: publish the repository's deployed example games
 ```
 
-Games load three.js and the multiplayer SDK from the production store's `/vendor/` (`PUBLIC_ORIGIN` in `apps/store/src/lib/site.ts`), so keep that address stable. Older reviewed games import the original `bitgames-store.ferdousbd.workers.dev/vendor/` address; workersDev stays enabled for that compatibility path.
+Games load three.js and the multiplayer SDK from the production store's `/vendor/` (`PUBLIC_ORIGIN` in `apps/store/src/lib/site.ts`), so keep that address stable.
 
 ## How games are hosted and kept safe
 
@@ -79,13 +79,9 @@ bearer_token_env_var = "BITGAMES_CREATOR_KEY"
 
 See [Codex MCP documentation](https://developers.openai.com/codex/mcp). Reconnect or restart the agent after changing its connection settings.
 
-## Migrating existing games
-
-Run `pnpm --dir apps/store db:migrate:remote` before deploying this update. Migration 0009 adds version records and recovery hashes. The migration script backfills existing live, waiting and shared versions through the same validator, preserving reviewed manifest hashes. It is resumable and refuses changed deployments. SQL migrations alone do not perform the network backfill: use the repository migration script. Missing version records fail closed instead of falling back to direct upstream playback.
-
 ## Reviewing games
 
-Review decides which shipped games are listed in the store. Ask Claude Code or Codex in this repository to “review the submitted games”. The shared [review-games skill](.agents/skills/review-games/SKILL.md) inspects source, plays pinned versions with the agent's browser tools, and approves or returns games with actionable feedback. Uncertain or untested games remain waiting. Claude discovers the same skill through `.claude/skills/review-games/SKILL.md`.
+Review decides which shipped games are listed in the store. Ask Claude Code or Codex in this repository to “review the submitted games”. The shared [review-games skill](.agents/skills/review-games/SKILL.md) inspects source, plays pinned versions with the agent's browser tools, and approves or returns games with actionable feedback. Uncertain or untested games remain waiting.
 
 Review uses a small CLI and authenticated JSON API at `/api/review`; it adds no MCP tools. Start the agent with `BITGAMES_ADMIN_KEY` set to the store's `ADMIN_KEY`. It talks to `https://bitgames.store`. Keep credentials in the environment, not command arguments.
 
@@ -104,7 +100,7 @@ node apps/store/scripts/review.mjs take-down GAME --revision REVISION --note "Re
 
 `inspect` returns the frozen metadata, files, exact version, game revision and pinned play link. `status` checks current listing state and, with `--version`, the recorded decision for that exact version even after rejection removes it from the queue; use it after an uncertain response before retrying a decision. Reads and decisions remain protected by server authentication, verified file hashes and atomic submission/revision checks. Queue and file responses provide `nextOffset`. The CLI returns JSON, exits nonzero on errors, refuses credential forwarding through redirects, and never automatically retries decisions. Run `node apps/store/scripts/review.mjs --help` for all options, or `pnpm --dir apps/store review --help`.
 
-The reviewer MCP endpoint and its `.mcp.json` entry have been removed; reconnect existing agents to drop the old tool definitions. Creator MCP is still available. You can also review by hand at `/admin` with the admin key.
+You can also review by hand at `/admin` with the admin key.
 
 The MCP endpoint is `/mcp` (streamable HTTP, stateless, `Authorization: Bearer bg_...`). Its code is in `apps/store/src/server/mcp.ts`.
 
