@@ -20,10 +20,4 @@ node examples/_studio/assets.mjs balloon-pop
 
 The wrapper bounds Blender to eight threads. Reuse existing assets first, consider trusted libraries such as Poly Haven, and adapt/build only when justified. Record provenance for imports and inspect the actual game before release. Do not hand-edit shipped GLBs.
 
-The workspace-pinned Cloudflare CLI is available without pnpm's external engine-store lock:
-
-```sh
-./scripts/cf --version
-./scripts/cf auth login
-./scripts/cf auth whoami
-```
+Log in to Cloudflare once with `pnpm --dir apps/store exec cf auth login` (check with `cf auth whoami`).
