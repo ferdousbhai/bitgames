@@ -1,7 +1,7 @@
 /**
  * Database setup for the store's remote D1 database. Needs `cf auth login`.
  *
- *   node scripts/db.ts migrate   # apply migrations, then backfill version records
+ *   node scripts/db.ts migrate   # apply migrations
  *   node scripts/db.ts seed      # list the deployed games in ../../examples
  *
  * Migrations are tracked in the d1_migrations table.
@@ -14,9 +14,11 @@ import { join } from 'node:path'
 import config from '../cloudflare.config.ts'
 import { parseVersionUrl } from '../src/server/limits.ts'
 import { checkVersion } from '../src/server/versions.ts'
-import { backfillVersions, literal } from './backfill-versions.ts'
 
 const DATABASE_ID = config.worker.env.DB.id!
+
+const literal = (value: string | number | boolean | null) =>
+  value === null ? 'NULL' : typeof value === 'string' ? `'${value.replaceAll("'", "''")}'` : String(Number(value))
 
 const root = fileURLToPath(new URL('..', import.meta.url))
 const command = process.argv[2]
@@ -34,7 +36,6 @@ async function sql(query: string): Promise<Record<string, unknown>[]> {
 
 async function migrate() {
   console.log(cf(['d1', 'migrations', 'apply', DATABASE_ID, '--dir', 'migrations']))
-  await backfillVersions(sql)
 }
 
 interface ExampleGame {
