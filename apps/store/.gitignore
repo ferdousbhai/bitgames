@@ -15,9 +15,8 @@ todos.json
 .dev.vars*
 !.env.example
 
-# cf build output and generated types (regenerate with pnpm cf-typegen)
+# cf build output, local state and generated types (regenerate types with pnpm cf-typegen)
 .cloudflare
-worker-configuration.d.ts
 
 # three.js copied from node_modules by scripts/vendor.ts
 public/vendor
