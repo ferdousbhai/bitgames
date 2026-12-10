@@ -1,23 +1,18 @@
 # BitGames example tooling
 
-The generated 89-game batch was retired with the owner's approval on 2026-10-08. Only the twelve original games remain; Splash Tank lives in a separate repository and is untouched. There is no catalogue-size target. See [the handoff](../../docs/POLISH_HANDOFF.md).
+Shared scripts for the twelve curated original games listed in `catalogue.mjs` (see [the polish handoff](../../docs/POLISH_HANDOFF.md)).
 
-`catalogue.mjs` explicitly names the originals. `build.mjs` refreshes shipment manifests and rebuilds the local catalogue. It no longer generates games. The retired runtime, game designs, assets and generated-game builders are removed. Preserve the originals and start future work with one compelling child-tested prototype, rather than reskins or bulk releases.
+- `build.mjs` refreshes each game's shipment manifest (`public/bitgames.json`) with its `bitgames.mjs` and regenerates `examples/catalogue/games.json` and `examples/CATALOGUE.md`.
+- `serve.mjs` previews the local catalogue and games at `http://localhost:4173` (override the port with `EXAMPLES_PORT`).
+- `assets.mjs` runs a game's Blender CLI builders headless with eight threads: `blender/models.py` (or `cars.py` and `props.py` for `crash-racers`) plus auxiliary texture builders (`dragon-glide/blender/nest_blanket.py`, `memory-match/blender/mat_texture.py`).
 
 ```sh
 node examples/_studio/build.mjs
-node examples/_studio/tests/curriculum.test.mjs
+node --test examples/_studio/tests/*.test.mjs
 EXAMPLES_PORT=4213 node examples/_studio/serve.mjs
-```
-
-Source/shipment tests do not prove child enjoyment or physical-device performance. Play the originals in a real browser before release.
-
-Agents must use Blender 5.2 CLI. Edit the reproducible builders under `examples/<game-id>/blender/`, then rebuild only the requested game. Crash Racers uses `cars.py` and `props.py`; the wrapper also runs each game's texture/workshop builders:
-
-```sh
 node examples/_studio/assets.mjs balloon-pop
 ```
 
-The wrapper bounds Blender to eight threads. Reuse existing assets first, consider trusted libraries such as Poly Haven, and adapt/build only when justified. Record provenance for imports and inspect the actual game before release. Do not hand-edit shipped GLBs.
+Automated tests only check manifests, metadata and tooling; play edited games in a real browser before release. See [AGENTS.md](../../AGENTS.md#blender-assets) for Blender asset sourcing, provenance and rebuild rules.
 
-Log in to Cloudflare once with `pnpm --dir apps/store exec cf auth login` (check with `cf auth whoami`).
+Before deploying examples with `examples/publish.mjs`, log in to Cloudflare once with `pnpm --dir apps/store exec cf auth login` (verify with `pnpm --dir apps/store exec cf auth whoami`).
