@@ -1,4 +1,4 @@
-import { MessageType } from "./messageType.js";
+import { MessageType } from "./messageType.ts";
 
 export const V1_HEADER_SIZE = 14;
 export const V2_HEADER_SIZE = 16;

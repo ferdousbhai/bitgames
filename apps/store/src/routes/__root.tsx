@@ -5,9 +5,6 @@ import { SITE_NAME, SITE_TITLE, absoluteUrl, shareMeta } from '#/lib/share'
 import appCss from '../styles.css?url'
 
 export const Route = createRootRoute({
-  // Pages render in the browser (defaultSsr: false in start.ts). The root allows routes to opt in to
-  // server-side loaders and head tags ('data-only'), so shared links get the right preview.
-  ssr: 'data-only',
   head: ({ matches }) => {
     // The page's own address, never its query: /game/x?play=true previews and indexes as /game/x.
     const canonical = absoluteUrl(matches.at(-1)?.pathname ?? '/')

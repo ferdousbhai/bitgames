@@ -1,51 +1,43 @@
 import { Link, createFileRoute, notFound } from '@tanstack/react-router'
-import { createIsomorphicFn } from '@tanstack/react-start'
-import { eq, useLiveQuery } from '@tanstack/react-db'
-import { useEffect, useState } from 'react'
-import { z } from 'zod'
+import { Suspense, lazy, useEffect, useMemo, useState } from 'react'
 import { useGamePreferences, updateGamePreference } from '#/lib/use-game-preferences'
 import { GameActions } from '#/components/GameActions'
-import { PlayScreen } from '#/components/PlayScreen'
 import { GameShelf, Loading } from '#/components/GameShelf'
 import { playLink } from '#/components/GameTile'
 import { findCategory } from '#/lib/categories'
-import { countPlay, gamesCollection, hasLiked, likeGame } from '#/lib/collections'
+import { loadCatalog } from '#/lib/catalog'
+import { countPlay, hasLiked, likeGame, useCatalog } from '#/lib/collections'
 import { shareMeta } from '#/lib/share'
 import type { Game } from '#/lib/types'
 import { toy } from '#/lib/ui'
-import { getGameShare } from '#/server/games'
 
-/**
- * The game's share details. On the server (the first request for a page, which
- * is all a link preview reads) they come straight from the database; in the
- * browser, from the games collection the page uses anyway.
- */
-const loadGameShare = createIsomorphicFn()
-  .server((id: string) => getGameShare({ data: { id } }))
-  .client(async (id: string) => {
-    await gamesCollection.preload()
-    const game = gamesCollection.get(id)
-    return game ? { title: game.title, tagline: game.tagline, cover: game.cover } : null
-  })
+// Only load the fullscreen game frame + multiplayer/talk bridges when a player actually starts playing.
+const PlayScreen = lazy(() => import('#/components/PlayScreen').then((m) => ({ default: m.PlayScreen })))
 
 export const Route = createFileRoute('/game/$id')({
   // ?play=true: the game is on screen. Tapping a game anywhere goes straight here.
-  validateSearch: z.object({ play: z.boolean().optional().catch(undefined) }),
-  // The loader and head run on the server so shared links get the game's own preview; the page renders in the browser.
-  ssr: 'data-only',
+  validateSearch: (search: Record<string, unknown>): { play?: boolean } => ({
+    play: search.play === true || search.play === 'true' ? true : undefined,
+  }),
   loader: async ({ params }) => {
-    const game = await loadGameShare(params.id)
-    if (!game) throw notFound()
-    return game
+    const games = await loadCatalog()
+    if (!games.some((g) => g.id === params.id)) throw notFound()
+    return games
   },
   // Shared links always point at the game page itself, never straight into ?play=true.
-  head: ({ loaderData }) => ({
-    meta: shareMeta({
-      title: `${loaderData?.title ?? 'Game'} · BitGames`,
-      description: loaderData?.tagline,
-      image: loaderData?.cover ?? undefined,
-    }),
-  }),
+  head: ({ loaderData, params }) => {
+    const game = loaderData?.find((g) => g.id === params.id)
+    return {
+      meta: shareMeta({
+        title: `${game?.title ?? 'Game'} · BitGames`,
+        description: game?.tagline,
+        image: game?.cover ?? undefined,
+      }),
+      links: game?.cover
+        ? [{ rel: 'preload', as: 'image', href: game.cover, fetchPriority: 'high' }]
+        : [],
+    }
+  },
   component: GamePage,
   pendingComponent: Loading,
 })
@@ -53,39 +45,37 @@ export const Route = createFileRoute('/game/$id')({
 function GamePage() {
   const { hidden } = useGamePreferences()
   const { id } = Route.useParams()
-  const { data } = useLiveQuery({
-    query: (q) => q.from({ g: gamesCollection }).where(({ g }) => eq(g.id, id)),
-  })
-  // Straight from the collection too, so switching games never flashes "loading" (and drops out of fullscreen) for a frame.
-  const game = data[0] ?? gamesCollection.get(id)
-  const category = findCategory(game?.category ?? '')
-  // Not keyed by this game, so switching games keeps these queries; the current game is dropped below.
-  const { data: sameKind } = useLiveQuery({
-    query: (q) =>
-      q
-        .from({ g: gamesCollection })
-        .where(({ g }) => eq(g.category, category?.slug ?? ''))
-        .orderBy(({ g }) => g.plays, 'desc'),
-  })
-  const { data: popularAll } = useLiveQuery({
-    query: (q) => q.from({ g: gamesCollection }).orderBy(({ g }) => g.plays, 'desc'),
-  })
-  const { data: newestAll } = useLiveQuery({
-    query: (q) => q.from({ g: gamesCollection }).orderBy(({ g }) => g.createdAt, 'desc'),
-  })
+  const initialGames = Route.useLoaderData()
+  const allGames = useCatalog(initialGames)
+  // Keep initialGames as fallback so switching games never flashes "loading" (and drops out of fullscreen) for a frame.
+  const game = allGames.find((g) => g.id === id) ?? initialGames.find((g) => g.id === id)!
+  const category = findCategory(game.category)
 
   const { play } = Route.useSearch()
   const navigate = Route.useNavigate()
   // The game frame needs the browser, so it only opens once the page is running there.
   const [mounted, setMounted] = useState(false)
   useEffect(() => setMounted(true), [])
-  const playing = mounted && play === true && game !== undefined && !hidden.includes(id)
+  const isHidden = hidden.includes(id)
+  const playing = mounted && play === true && !isHidden
   useEffect(() => {
     if (playing) countPlay(id)
   }, [playing, id])
 
-  if (!game) return <Loading />
-  if (hidden.includes(id)) return (
+  const shelves = useMemo(() => {
+    const hiddenSet = hidden.length ? new Set(hidden) : null
+    const visibleOthers = allGames.filter((g) => g.id !== id && (!hiddenSet || !hiddenSet.has(g.id)))
+    const byPlays = [...visibleOthers].sort((a, b) => b.plays - a.plays)
+    const more = category ? byPlays.filter((g) => g.category === category.slug).slice(0, 12) : []
+    const moreIds = new Set(more.map((g) => g.id))
+    return [
+      { title: `More ${category?.name ?? ''} games`, emoji: category?.emoji ?? '🎲', games: more },
+      { title: 'Everyone loves these', emoji: '🔥', games: byPlays.filter((g) => !moreIds.has(g.id)).slice(0, 12) },
+      { title: 'New games', emoji: '✨', games: visibleOthers.slice(0, 12) },
+    ]
+  }, [allGames, hidden, id, category])
+
+  if (isHidden) return (
     <div className="py-16 text-center">
       <h1 className="text-3xl font-bold">This game is hidden</h1>
       <p className="mt-3 text-lg text-ink-soft">It won’t appear in your games unless you restore it.</p>
@@ -98,26 +88,20 @@ function GamePage() {
       </div>
     </div>
   )
-  const others = (games: Game[]) => games.filter((g) => g.id !== id && !hidden.includes(g.id)).slice(0, 12)
-  const more = others(sameKind)
-  // Empty shelves don't show.
-  const shelves = [
-    { title: `More ${category?.name ?? ''} games`, emoji: category?.emoji ?? '🎲', games: more },
-    { title: 'Everyone loves these', emoji: '🔥', games: others(popularAll).filter((g) => !more.some((m) => m.id === g.id)) },
-    { title: 'New games', emoji: '✨', games: others(newestAll) },
-  ]
   return (
     <>
       <PlayCover game={game} />
       {playing && (
-        <PlayScreen
-          gameId={game.id}
-          title={game.title}
-          emoji={game.emoji}
-          src={game.url + game.entry}
-          menu={<><div className="mt-4"><GameActions game={game} /></div>{shelves.map((shelf) => <GameShelf key={shelf.title} {...shelf} replace />)}</>}
-          onStop={() => void navigate({ search: {}, replace: true })}
-        />
+        <Suspense fallback={null}>
+          <PlayScreen
+            gameId={game.id}
+            title={game.title}
+            emoji={game.emoji}
+            src={game.url + game.entry}
+            menu={<><div className="mt-4"><GameActions game={game} /></div>{shelves.map((shelf) => <GameShelf key={shelf.title} {...shelf} replace />)}</>}
+            onStop={() => void navigate({ search: {}, replace: true })}
+          />
+        </Suspense>
       )}
       <div className="mt-6 grid gap-6 lg:grid-cols-[1fr_auto]">
         <div>
@@ -157,15 +141,33 @@ function PlayCover({ game }: { game: Game }) {
       {...playLink(game.id)}
       replace
       // On a landscape iPad a full-width 16:9 cover would push everything else off the screen.
-      className="group mx-auto flex aspect-video w-full max-h-[60dvh] flex-col items-center justify-center gap-4 overflow-hidden rounded-[32px] border-4 border-white text-white shadow-[0_10px_0_rgba(43,45,66,0.15)]"
+      className="group relative mx-auto flex aspect-video w-full max-h-[60dvh] flex-col items-center justify-center gap-4 overflow-hidden rounded-[32px] border-4 border-white text-white shadow-[0_10px_0_rgba(43,45,66,0.15)]"
       style={{
         background: game.cover
-          ? `radial-gradient(circle, transparent 30%, rgba(43,45,66,0.55)), center / cover no-repeat url("${game.cover}"), ${game.color}`
+          ? game.color
           : `radial-gradient(circle at 50% 40%, ${game.color}, color-mix(in oklab, ${game.color} 50%, #2b2d42))`,
       }}
     >
-      {!game.cover && <span aria-hidden className="float text-8xl drop-shadow-2xl sm:text-9xl">{game.emoji}</span>}
-      <span className="toy rounded-full px-10 py-4 text-3xl font-bold text-ink" style={toy('var(--color-sun)')}>
+      {game.cover && (
+        <>
+          <img
+            src={game.cover}
+            alt=""
+            width={1280}
+            height={720}
+            fetchPriority="high"
+            decoding="async"
+            className="pointer-events-none absolute inset-0 h-full w-full object-cover"
+          />
+          <span
+            aria-hidden
+            className="pointer-events-none absolute inset-0"
+            style={{ background: 'radial-gradient(circle, transparent 30%, rgba(43,45,66,0.55))' }}
+          />
+        </>
+      )}
+      {!game.cover && <span aria-hidden className="float relative text-8xl drop-shadow-2xl sm:text-9xl">{game.emoji}</span>}
+      <span className="toy relative rounded-full px-10 py-4 text-3xl font-bold text-ink" style={toy('var(--color-sun)')}>
         ▶ Play
       </span>
     </Link>

@@ -33,7 +33,6 @@ export async function documentCsp(nonce: string, origin: string): Promise<string
     `script-src 'self' 'nonce-${nonce}' ${await gameFrameScriptSource()} ${TURNSTILE}`,
     // React style props and the game wrapper's <style>.
     "style-src 'self' 'unsafe-inline'",
-    // Vite inlines the smallest Fredoka subsets as data: URLs.
     "font-src 'self' data:",
     "img-src 'self' data: blob:",
     `connect-src 'self' ${socket}`,

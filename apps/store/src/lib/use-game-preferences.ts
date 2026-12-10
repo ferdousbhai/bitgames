@@ -12,13 +12,16 @@ function getSnapshot() {
   if (!initialized && typeof window !== 'undefined') { initialized = true; read() }
   return snapshot
 }
+function onStorage(event: StorageEvent) {
+  if (event.key === PREFERENCES_KEY || event.key === null) { read(); emit() }
+}
 function subscribe(listener: () => void) {
+  if (listeners.size === 0) window.addEventListener('storage', onStorage)
   listeners.add(listener)
-  const onStorage = (event: StorageEvent) => {
-    if (event.key === PREFERENCES_KEY || event.key === null) { read(); emit() }
+  return () => {
+    listeners.delete(listener)
+    if (listeners.size === 0) window.removeEventListener('storage', onStorage)
   }
-  window.addEventListener('storage', onStorage)
-  return () => { listeners.delete(listener); window.removeEventListener('storage', onStorage) }
 }
 export function updateGamePreference(id: string, action: 'favorite' | 'hide' | 'restore') {
   // Merge the latest choices from other tabs before writing.

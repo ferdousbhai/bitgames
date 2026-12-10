@@ -16,7 +16,7 @@ function summary(games: Game[]): string {
 
 > ${SITE_DESCRIPTION} A store of gentle browser games for children of about 4 to 8, with no accounts, ads or purchases. Every listed game is reviewed by an adult. Creators build games with their own AI agents and ship them through the creator MCP server.
 
-Players need no account. Pages render in the browser; in-page WebMCP tools (list_games, open_game, show_page, set_game_preference, like_game) let browser agents browse and start games. Games play at /game/<id>?play=true in a sandboxed frame.
+Players need no account. In-page WebMCP tools (list_games, open_game, show_page, set_game_preference, like_game) let browser agents browse and start games. Games play at /game/<id>?play=true in a sandboxed frame.
 
 ## Store
 
@@ -56,4 +56,4 @@ ${GUIDE.replace(/^#/gm, '##')}`
 }
 
 export const textResponse = (body: string) =>
-  new Response(body, { headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'public, max-age=600' } })
+  new Response(body, { headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'public, max-age=600, stale-while-revalidate=3600' } })

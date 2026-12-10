@@ -1,11 +1,11 @@
 import { createFileRoute, Link } from '@tanstack/react-router'
-import { useLiveQuery } from '@tanstack/react-db'
 import { Empty, Loading } from '#/components/GameShelf'
-import { gamesCollection } from '#/lib/collections'
+import { loadCatalog } from '#/lib/catalog'
+import { useCatalog } from '#/lib/collections'
 import { useGamePreferences, updateGamePreference } from '#/lib/use-game-preferences'
 
 export const Route = createFileRoute('/hidden')({
-  loader: () => gamesCollection.preload(),
+  loader: () => loadCatalog(),
   head: () => ({ meta: [{ title: 'Hidden games · BitGames' }] }),
   component: Hidden,
   pendingComponent: Loading,
@@ -13,8 +13,9 @@ export const Route = createFileRoute('/hidden')({
 
 function Hidden() {
   const { hidden } = useGamePreferences()
-  const { data } = useLiveQuery({ query: (q) => q.from({ g: gamesCollection }) })
-  const games = data.filter((game) => hidden.includes(game.id))
+  const data = useCatalog(Route.useLoaderData())
+  const hiddenSet = new Set(hidden)
+  const games = data.filter((game) => hiddenSet.has(game.id))
   return <>
     <h1 className="mt-6 text-4xl font-bold">🙈 Hidden games</h1>
     <p className="mt-2 mb-5 text-lg text-ink-soft">These games stay out of browsing, search and recommendations in this browser.</p>

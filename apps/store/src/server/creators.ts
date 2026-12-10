@@ -1,13 +1,14 @@
 import { env } from 'cloudflare:workers'
 import { randomToken, sha256Hex } from './crypto'
 
-export function newCredentials() {
+function newCredentials() {
   return { key: 'bg_' + randomToken(32), recoveryCode: 'bgr_' + randomToken(32) }
 }
 export async function createCreator() {
   const credentials = newCredentials()
+  const [keyHash, recoveryHash] = await Promise.all([sha256Hex(credentials.key), sha256Hex(credentials.recoveryCode)])
   await env.DB.prepare('INSERT INTO creators (id, key_hash, recovery_hash, created_at) VALUES (?, ?, ?, ?)')
-    .bind(crypto.randomUUID(), await sha256Hex(credentials.key), await sha256Hex(credentials.recoveryCode), Date.now()).run()
+    .bind(crypto.randomUUID(), keyHash, recoveryHash, Date.now()).run()
   return credentials
 }
 /** The creator behind a current creator key or recovery code. Recovery codes work only on the /make page, never MCP. */
@@ -40,8 +41,9 @@ export async function manageCredentials(credential: string, action: 'rotate' | '
     return { revoked: true as const }
   }
   const credentials = newCredentials()
+  const [keyHash, recoveryHash] = await Promise.all([sha256Hex(credentials.key), sha256Hex(credentials.recoveryCode)])
   const result = await env.DB.prepare('UPDATE creators SET key_hash = ?, recovery_hash = ?, revoked = 0 WHERE id = ? AND key_hash = ? AND recovery_hash IS ?')
-    .bind(await sha256Hex(credentials.key), await sha256Hex(credentials.recoveryCode), row.id, row.key_hash, row.recovery_hash).run()
+    .bind(keyHash, recoveryHash, row.id, row.key_hash, row.recovery_hash).run()
   if (result.meta.changes !== 1) throw new Error('The credentials changed. Try again with the latest credentials.')
   return { revoked: false as const, ...credentials }
 }

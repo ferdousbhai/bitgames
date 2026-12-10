@@ -6,9 +6,6 @@ const csrfMiddleware = createCsrfMiddleware({
   filter: (ctx) => ctx.handlerType === 'serverFn',
 })
 
-// TanStack DB collections live in the browser, so pages render on the client.
-// The HTML shell and the server routes are still served by the Worker.
 export const startInstance = createStart(() => ({
-  defaultSsr: false,
   requestMiddleware: [csrfMiddleware],
 }))

@@ -73,27 +73,30 @@ function slugify(title: string) {
   return title.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 39).replace(/-+$/, '') || 'game'
 }
 export async function createGame(creatorId: string, info: GameInfo) {
+  const count = await env.DB.prepare('SELECT COUNT(*) AS n FROM games WHERE creator_id = ?').bind(creatorId).first<{ n: number }>()
+  if ((count?.n ?? 0) >= MAX_GAMES_PER_CREATOR) throw new CreatorError(`You can have at most ${MAX_GAMES_PER_CREATOR} games.`)
   const now = Date.now()
   const previewToken = randomHex(16)
   const base = slugify(info.title)
   for (let attempt = 0; attempt < 5; attempt++) {
-    const count = await env.DB.prepare('SELECT COUNT(*) AS n FROM games WHERE creator_id = ?').bind(creatorId).first<{ n: number }>()
-    if ((count?.n ?? 0) >= MAX_GAMES_PER_CREATOR) throw new CreatorError(`You can have at most ${MAX_GAMES_PER_CREATOR} games.`)
     const id = attempt === 0 ? base : `${base}-${randomHex(3)}`
     const result = await env.DB.prepare(`INSERT INTO games (id, creator_id, title, tagline, how_to_play, emoji, color, category, together, status, preview_token, created_at, updated_at, revision)
       SELECT ?, ?, ?, ?, ?, ?, ?, ?, ?, 'draft', ?, ?, ?, ? WHERE (SELECT COUNT(*) FROM games WHERE creator_id = ?) < ? ON CONFLICT (id) DO NOTHING`)
       .bind(id, creatorId, info.title, info.tagline, info.howToPlay, info.emoji, info.color, info.category, Number(info.together), previewToken, now, now, crypto.randomUUID(), creatorId, MAX_GAMES_PER_CREATOR).run()
     if (result.meta.changes === 1) return { id, previewToken }
   }
+  const latest = await env.DB.prepare('SELECT COUNT(*) AS n FROM games WHERE creator_id = ?').bind(creatorId).first<{ n: number }>()
+  if ((latest?.n ?? 0) >= MAX_GAMES_PER_CREATOR) throw new CreatorError(`You can have at most ${MAX_GAMES_PER_CREATOR} games.`)
   throw new CreatorError('Could not register this title. Try a different title.')
 }
 /** Editing metadata invalidates any waiting review, including its previously inspected metadata. */
 export async function updateInfo(creatorId: string, gameId: string, info: Partial<GameInfo>) {
   const game = await ownedGame(creatorId, gameId)
-  if (!infoSets(info).sets.length) return
+  const raw = infoSets(info)
+  if (!raw.sets.length) return
   // A takedown can leave edits pending from when the game was listed. Apply
   // those edits before the latest changes, so stale pending values cannot win.
-  const { sets, values } = infoSets(!game.live && game.pending_info ? { ...gameInfo(game), ...info } : info)
+  const { sets, values } = !game.live && game.pending_info ? infoSets({ ...gameInfo(game), ...info }) : raw
   const pending = JSON.stringify({ ...(game.pending_info ? JSON.parse(game.pending_info) : {}), ...info })
   const update = game.live ? 'pending_info = ?' : `${sets.join(', ')}, pending_info = NULL`
   const result = await env.DB.prepare(`UPDATE games SET ${update}, status = 'draft', review_version = NULL, review_url = NULL, review_manifest = NULL, review_cover = NULL, revision = ?, updated_at = ? WHERE id = ? AND creator_id = ? AND revision = ?`)
@@ -125,10 +128,11 @@ export async function shipVersion(creatorId: string, gameId: string, source: { u
   const id = crypto.randomUUID()
   const now = Date.now()
   const revision = crypto.randomUUID()
+  const infoJson = JSON.stringify(gameInfo(game))
   const results = await env.DB.batch([
     env.DB.prepare(`INSERT INTO game_versions (id, game_id, upstream_url, manifest_hash, manifest_json, info_json, cover, file_count, bytes, created_at)
       SELECT ?, id, ?, ?, ?, ?, ?, ?, ?, ? FROM games WHERE id = ? AND creator_id = ? AND revision = ?`)
-      .bind(id, version.url, version.manifest, version.manifestJson, JSON.stringify(gameInfo(game)), version.cover, version.files, version.bytes, now, gameId, creatorId, game.revision),
+      .bind(id, version.url, version.manifest, version.manifestJson, infoJson, version.cover, version.files, version.bytes, now, gameId, creatorId, game.revision),
     env.DB.prepare(`UPDATE games SET play_version = ?, review_version = ?, play_url = ?, review_url = ?, review_manifest = ?, review_cover = ?, status = 'review', review_note = NULL, revision = ?, updated_at = ? WHERE id = ? AND creator_id = ? AND revision = ?`)
       .bind(id, id, version.url, version.url, version.manifest, version.cover, revision, now, gameId, creatorId, game.revision),
   ])
@@ -136,7 +140,7 @@ export async function shipVersion(creatorId: string, gameId: string, source: { u
   if (game.review_version) await env.DB.prepare("UPDATE game_versions SET decision = 'withdrawn' WHERE id = ? AND decision = 'pending'").bind(game.review_version).run()
   // The store owner's own games skip review: the version just checked is listed at once.
   const listed = await isTrusted(creatorId)
-  if (listed) await listSubmission(gameId, await findVersion(id, gameId), id, revision)
+  if (listed) await listSubmission(gameId, { upstream_url: version.url, manifest_hash: version.manifest, info_json: infoJson, cover: version.cover }, id, revision)
   return { checked: false, versionId: id, url: version.url, files: version.files, bytes: version.bytes, previewToken: game.preview_token, listed }
 }
 async function isTrusted(creatorId: string) {
@@ -166,7 +170,12 @@ export async function approveVersion(gameId: string, submissionId: string, revis
   await listSubmission(gameId, stored, submissionId, revision)
 }
 /** Lists a verified submission, provided the game is still at the given revision. */
-async function listSubmission(gameId: string, stored: Awaited<ReturnType<typeof findVersion>>, submissionId: string, revision: string) {
+async function listSubmission(
+  gameId: string,
+  stored: Pick<StoredVersion, 'upstream_url' | 'manifest_hash' | 'info_json' | 'cover'>,
+  submissionId: string,
+  revision: string,
+) {
   const { sets, values } = infoSets(JSON.parse(stored.info_json))
   const newRevision = crypto.randomUUID()
   const now = Date.now()
@@ -196,7 +205,7 @@ export async function describeOwned(game: OwnedGameRow, origin: string) {
   return { gameId: game.id, info: gameInfo(game), listed: Boolean(game.live), status: game.status, revision: game.revision, playUrl: previewUrl(origin, game.preview_token), storeUrl: game.live ? `${origin}/game/${game.id}` : null, reviewNote: game.review_note, playVersion: game.play_version, reviewVersion: game.review_version, liveVersion: game.live_version, playbackBase: game.play_version ? versionBase(game.play_version) : null }
 }
 
-export interface ListedGameRow {
+interface ListedGameRow {
   id: string
   title: string
   tagline: string

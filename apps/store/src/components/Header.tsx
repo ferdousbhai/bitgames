@@ -3,17 +3,16 @@ import { useEffect, useState } from 'react'
 import { toy } from '#/lib/ui'
 
 const LOGO_COLORS = ['#ff6b9d', '#ff9f1c', '#ffbe0b', '#8ac926', '#2ec4b6', '#6c63ff']
+const LOGO_LETTERS = 'BitGames'.split('').map((letter, i) => ({
+  letter,
+  style: { color: LOGO_COLORS[i % LOGO_COLORS.length], transform: `rotate(${i % 2 ? 4 : -4}deg)` },
+}))
 
 function Logo() {
   return (
     <span className="text-3xl font-bold tracking-tight sm:text-4xl" aria-label="BitGames">
-      {'BitGames'.split('').map((letter, i) => (
-        <span
-          key={i}
-          aria-hidden
-          className="inline-block"
-          style={{ color: LOGO_COLORS[i % LOGO_COLORS.length], transform: `rotate(${i % 2 ? 4 : -4}deg)` }}
-        >
+      {LOGO_LETTERS.map(({ letter, style }, i) => (
+        <span key={i} aria-hidden className="inline-block" style={style}>
           {letter}
         </span>
       ))}

@@ -2,7 +2,7 @@
 import { parseArgs } from 'node:util'
 import { pathToFileURL } from 'node:url'
 
-const HELP = `BitGames review CLI — JSON output; uses BITGAMES_ADMIN_KEY from the environment.
+const HELP = `BitGames review CLI: JSON output; uses BITGAMES_ADMIN_KEY from the environment.
 BITGAMES_ORIGIN defaults to https://bitgames.store.
 
 From the repository root:

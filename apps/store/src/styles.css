@@ -1,12 +1,42 @@
-/* Fredoka, self-hosted (no requests to Google): the weights the store uses. */
-@import "@fontsource/fredoka/400.css";
-@import "@fontsource/fredoka/500.css";
-@import "@fontsource/fredoka/600.css";
-@import "@fontsource/fredoka/700.css";
-@import "tailwindcss";
+/* Fredoka, self-hosted (no requests to Google): Latin woff2 only, for the three weights the store uses. */
+@font-face {
+  font-family: "Fredoka";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url("@fontsource/fredoka/files/fredoka-latin-400-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Fredoka";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url("@fontsource/fredoka/files/fredoka-latin-600-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Fredoka";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url("@fontsource/fredoka/files/fredoka-latin-700-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Fredoka Fallback";
+  src: local("Arial"), local("Liberation Sans"), local("Helvetica Neue"), local("DejaVu Sans");
+  size-adjust: 100.5%;
+  ascent-override: 96.9%;
+  descent-override: 23.5%;
+  line-gap-override: 0%;
+}
+@import "tailwindcss" source(none);
+@source "./components";
+@source "./routes";
 
 @theme {
-  --font-sans: "Fredoka", ui-rounded, system-ui, sans-serif;
+  --font-sans: "Fredoka", "Fredoka Fallback", ui-rounded, system-ui, sans-serif;
   --color-ink: #2b2d42;
   --color-ink-soft: #5c5f7a;
   --color-sky: #e8f4ff;
@@ -133,4 +163,9 @@ a, button {
 }
 .no-scrollbar::-webkit-scrollbar {
   display: none;
+}
+
+.cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 340px;
 }

@@ -9,15 +9,42 @@ export const info = { title: 'Test Game', tagline: 'Tap the happy toy!', howToPl
 export const urls = ['https://12345678-bitgames-test.alice.workers.dev/', 'https://23456789-bitgames-test.alice.workers.dev/']
 export const hash = (value: string | Uint8Array) => createHash('sha256').update(value).digest('hex')
 
+type API = typeof import('../src/server/games-store.ts') & typeof import('../src/server/review.ts') & typeof import('../src/server/mcp.ts') & typeof import('../src/server/mcp-http.ts') & typeof import('../src/server/review-api.ts') & typeof import('../src/server/game-assets.ts') & typeof import('../src/server/creators.ts') & typeof import('../src/server/preview-lookup.ts') & typeof import('../src/lib/site.ts') & typeof import('../src/server/versions.ts') & typeof import('../src/server/talk.ts') & typeof import('../src/server/memory.ts')
+
+let cachedApi: Promise<API> | undefined
+
+function loadStoreApi(root: string): Promise<API> {
+  cachedApi ??= (async () => {
+    const dir = mkdtempSync(join(tmpdir(), 'bitgames-tests-'))
+    process.once('exit', () => rmSync(dir, { recursive: true, force: true }))
+    await build({
+      stdin: { contents: `export * from './src/server/games-store.ts'; export * from './src/server/review.ts'; export * from './src/server/mcp.ts'; export * from './src/server/mcp-http.ts'; export * from './src/server/review-api.ts'; export * from './src/server/game-assets.ts'; export * from './src/server/creators.ts'; export * from './src/server/preview-lookup.ts'; export * from './src/lib/site.ts'; export { download } from './src/server/versions.ts'; export * from './src/server/talk.ts'; export * from './src/server/memory.ts'`, resolveDir: root, sourcefile: 'test-entry.ts' },
+      outfile: join(dir, 'store.mjs'), bundle: true, platform: 'node', format: 'esm', tsconfig: join(root, 'tsconfig.json'),
+      plugins: [{ name: 'test-env', setup(b) {
+        b.onResolve({ filter: /^cloudflare:workers$/ }, () => ({ path: 'env', namespace: 'test' }))
+        b.onResolve({ filter: /^@tanstack\/react-start\/server$/ }, () => ({ path: 'request', namespace: 'test' }))
+        b.onLoad({ filter: /.*/, namespace: 'test' }, ({ path }) => ({
+          contents: path === 'env'
+            ? 'export const env = new Proxy({}, { get: (_, prop) => globalThis.__bitgamesTestEnv[prop] })'
+            : 'export function getRequestHeader() { throw new Error("Pass the request IP explicitly in standalone tests") }',
+        }))
+      } }],
+    })
+    return import(join(dir, 'store.mjs')) as Promise<API>
+  })()
+  return cachedApi
+}
+
+const root = join(import.meta.dirname, '..')
+const migrations = readdirSync(join(root, 'migrations')).sort().map((file) => readFileSync(join(root, 'migrations', file), 'utf8'))
+
 export async function testStore() {
   const subtle = crypto.subtle as SubtleCrypto & { timingSafeEqual?: (a: ArrayBuffer, b: ArrayBuffer) => boolean }
   const previousEqual = subtle.timingSafeEqual
   subtle.timingSafeEqual = (a, b) => timingSafeEqual(new Uint8Array(a), new Uint8Array(b))
-  const dir = mkdtempSync(join(tmpdir(), 'bitgames-tests-'))
-  const root = join(import.meta.dirname, '..')
   const db = new DatabaseSync(':memory:')
   db.exec('PRAGMA foreign_keys = ON')
-  for (const file of readdirSync(join(root, 'migrations')).sort()) db.exec(readFileSync(join(root, 'migrations', file), 'utf8'))
+  for (const sql of migrations) db.exec(sql)
   const DB = {
     prepare(sql: string) {
       let values: SQLInputValue[] = []
@@ -48,17 +75,7 @@ export async function testStore() {
     AI_GATEWAY_ID: 'bitgames',
   }
   Object.defineProperty(globalThis, '__bitgamesTestEnv', { configurable: true, value: env })
-  await build({
-    stdin: { contents: `export * from './src/server/games-store.ts'; export * from './src/server/review.ts'; export * from './src/server/mcp.ts'; export * from './src/server/mcp-http.ts'; export * from './src/server/review-api.ts'; export * from './src/server/game-assets.ts'; export * from './src/server/creators.ts'; export * from './src/server/preview-lookup.ts'; export * from './src/lib/site.ts'; export { download } from './src/server/versions.ts'; export * from './src/server/talk.ts'; export * from './src/server/memory.ts'`, resolveDir: root, sourcefile: 'test-entry.ts' },
-    outfile: join(dir, 'store.mjs'), bundle: true, platform: 'node', format: 'esm', tsconfig: join(root, 'tsconfig.json'),
-    plugins: [{ name: 'test-env', setup(b) {
-      b.onResolve({ filter: /^cloudflare:workers$/ }, () => ({ path: 'env', namespace: 'test' }))
-      b.onResolve({ filter: /^@tanstack\/react-start\/server$/ }, () => ({ path: 'request', namespace: 'test' }))
-      b.onLoad({ filter: /.*/, namespace: 'test' }, ({ path }) => ({ contents: path === 'env' ? 'export const env = globalThis.__bitgamesTestEnv' : 'export function getRequestHeader() { throw new Error("Pass the request IP explicitly in standalone tests") }' }))
-    } }],
-  })
-  type API = typeof import('../src/server/games-store.ts') & typeof import('../src/server/review.ts') & typeof import('../src/server/mcp.ts') & typeof import('../src/server/mcp-http.ts') & typeof import('../src/server/review-api.ts') & typeof import('../src/server/game-assets.ts') & typeof import('../src/server/creators.ts') & typeof import('../src/server/preview-lookup.ts') & typeof import('../src/lib/site.ts') & typeof import('../src/server/versions.ts') & typeof import('../src/server/talk.ts') & typeof import('../src/server/memory.ts')
-  const api: API = await import(join(dir, 'store.mjs'))
+  const api = await loadStoreApi(root)
   const previousFetch = globalThis.fetch
   const files = urls.map((_, i) => ({ 'index.html': `<html><script src="./main.js"></script>Version ${i}</html>`, 'main.js': `console.log(${i})` }))
   let onFetch: ((url: string) => Promise<void>) | undefined
@@ -76,5 +93,5 @@ export async function testStore() {
   const credentials = await api.createCreator()
   const creatorId = (await api.authenticate(new Request('https://bitgames.store/mcp', { headers: { authorization: `Bearer ${credentials.key}` } })))!
   const game = await api.createGame(creatorId, info)
-  return { api, db, env, files, game, creatorId, credentials, fetcher, onFetch(fn: typeof onFetch) { onFetch = fn }, onAi(fn: typeof aiRun) { aiRun = fn }, close() { globalThis.fetch = previousFetch; if (previousEqual) subtle.timingSafeEqual = previousEqual; else delete subtle.timingSafeEqual; db.close(); rmSync(dir, { recursive: true, force: true }) } }
+  return { api, db, env, files, game, creatorId, credentials, fetcher, onFetch(fn: typeof onFetch) { onFetch = fn }, onAi(fn: typeof aiRun) { aiRun = fn }, close() { globalThis.fetch = previousFetch; if (previousEqual) subtle.timingSafeEqual = previousEqual; else delete subtle.timingSafeEqual; db.close() } }
 }

@@ -7,14 +7,14 @@
     ".": "./src/index.ts"
   },
   "scripts": {
-    "test": "vitest run",
+    "test": "node --test test/packet.test.ts",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "fflate": "^0.8.4"
   },
   "devDependencies": {
-    "typescript": "^7.0.2",
-    "vitest": "^5.1.2"
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2"
   }
 }

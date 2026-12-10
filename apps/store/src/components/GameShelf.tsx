@@ -2,19 +2,25 @@ import type { Game } from '#/lib/types'
 import { useGamePreferences } from '#/lib/use-game-preferences'
 import { GameTile } from './GameTile'
 
+function filterHidden(games: Game[], hidden: string[]): Game[] {
+  if (hidden.length === 0) return games
+  const hiddenSet = new Set(hidden)
+  return games.filter((game) => !hiddenSet.has(game.id))
+}
+
 /** A titled row of game tiles that a finger swipes sideways, like a row of videos. */
 export function GameShelf({ title, emoji, games, replace }: { title: string; emoji: string; games: Game[]; replace?: boolean }) {
   const { hidden } = useGamePreferences()
-  games = games.filter((game) => !hidden.includes(game.id))
-  if (games.length === 0) return null
+  const visible = filterHidden(games, hidden)
+  if (visible.length === 0) return null
   return (
-    <section className="mt-8 sm:mt-10">
+    <section className="cv-auto mt-8 sm:mt-10">
       <h2 className="mb-3 flex items-center gap-2 text-2xl font-bold sm:text-3xl">
         <span aria-hidden>{emoji}</span>
         {title}
       </h2>
       <ul className="no-scrollbar -mx-4 flex snap-x snap-mandatory scroll-px-4 gap-4 overflow-x-auto overscroll-x-contain px-4 pt-1 pb-4 sm:gap-5">
-        {games.map((game) => (
+        {visible.map((game) => (
           <li key={game.id} className="w-[42vw] shrink-0 snap-start sm:w-60 lg:w-72">
             <GameTile game={game} replace={replace} />
           </li>
@@ -26,12 +32,12 @@ export function GameShelf({ title, emoji, games, replace }: { title: string; emo
 
 export function GameGrid({ games }: { games: Game[] }) {
   const { hidden } = useGamePreferences()
-  games = games.filter((game) => !hidden.includes(game.id))
+  const visible = filterHidden(games, hidden)
   return (
     <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 sm:gap-5 lg:grid-cols-4">
-      {games.map((game) => (
+      {visible.map((game, i) => (
         <li key={game.id}>
-          <GameTile game={game} />
+          <GameTile game={game} eager={i < 4} priority={i === 0} />
         </li>
       ))}
     </ul>

@@ -96,6 +96,11 @@ it('cached verified bodies receive current sandbox policy and unknown paths neve
     assert.ok(response.headers.get('content-security-policy')?.includes(base))
     assert.ok(response.headers.get('content-security-policy')?.includes('sandbox allow-scripts'))
     assert.equal(response.headers.get('access-control-allow-origin'), '*')
+    const etag = `"${hash(s.files[0]!['index.html'])}"`
+    const notModified = await s.api.serveGameAsset(new Request(base + 'index.html', { headers: { 'if-none-match': etag } }))
+    assert.equal(notModified.status, 304)
+    assert.ok(notModified.headers.get('content-security-policy')?.includes(base))
+    assert.equal(notModified.headers.get('access-control-allow-origin'), '*')
     assert.equal((await s.api.serveGameAsset(new Request(base + 'secret.js'))).status, 404)
     assert.equal(cacheReads, 1)
   } finally {

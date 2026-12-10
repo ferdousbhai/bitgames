@@ -81,7 +81,7 @@ function GrownUps() {
             can ship and change your games on BitGames.
           </p>
           <CopyBox label="Creator key" value={key} />
-          <CopyBox label="Recovery code — save separately" value={credentials!.recoveryCode} />
+          <CopyBox label="Recovery code (save separately)" value={credentials!.recoveryCode} />
           <p className="text-ink-soft">The recovery code restores access to the same games if you lose or revoke your key. If you lose both, this app cannot recover your games.</p>
           <label className="block font-semibold" htmlFor="agent-client">Your coding agent</label>
           <select id="agent-client" value={client} onChange={e => setClient(e.target.value as typeof client)} className="rounded-xl border-2 border-sky bg-white px-4 py-2">

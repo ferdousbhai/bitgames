@@ -27,7 +27,11 @@ export async function findVersion(id: string, gameId?: string) {
   return version
 }
 
-export async function readVersionFile(version: StoredVersion, path: string) {
+const GAME_ASSET_PATH = /^\/game-assets\/([0-9a-f-]{36})\/(.*)$/
+
+type AssetVersion = Pick<StoredVersion, 'id' | 'upstream_url' | 'manifest_json' | 'bytes'>
+
+export async function readVersionFile(version: AssetVersion, path: string) {
   const files = (JSON.parse(version.manifest_json) as { files: Record<string, string> }).files
   if (!isFilePath(path) || !Object.hasOwn(files, path)) throw new CreatorError('This file is not part of the shipped version.')
   const file = await download(version.upstream_url, path, Math.min(version.bytes, MAX_FILE_BYTES), true)
@@ -43,19 +47,37 @@ const MIME: Record<string, string> = {
   mp4: 'video/mp4', webm: 'video/webm', woff: 'font/woff', woff2: 'font/woff2', wasm: 'application/wasm',
 }
 
+function applyAssetPolicy(headers: Headers, origin: string, versionId: string) {
+  // Policy comes from current server code even when the verified bytes are cached.
+  headers.set('content-security-policy', `${gameCsp(origin + versionBase(versionId), origin)}; sandbox allow-scripts allow-pointer-lock`)
+  headers.set('allow-csp-from', '*')
+  headers.set('access-control-allow-origin', '*')
+  headers.set('x-content-type-options', 'nosniff')
+  headers.set('referrer-policy', 'no-referrer')
+}
+
 /** Only declared, hash-verified bytes ever reach the browser. No upstream headers or cookies pass through. */
-export async function serveGameAsset(request: Request, ctx?: Pick<ExecutionContext, 'waitUntil'>) {
-  if (!['GET', 'HEAD'].includes(request.method)) return new Response('Method not allowed', { status: 405, headers: { allow: 'GET, HEAD' } })
-  const url = new URL(request.url)
-  const match = /^\/game-assets\/([0-9a-f-]{36})\/(.*)$/.exec(url.pathname)
+export async function serveGameAsset(request: Request, ctx?: Pick<ExecutionContext, 'waitUntil'>, parsedUrl?: URL) {
+  if (request.method !== 'GET' && request.method !== 'HEAD') return new Response('Method not allowed', { status: 405, headers: { allow: 'GET, HEAD' } })
+  const url = parsedUrl ?? new URL(request.url)
+  const match = GAME_ASSET_PATH.exec(url.pathname)
   if (!match) return new Response('Not found', { status: 404 })
   const path = match[2] || 'index.html'
   if (!isFilePath(path)) return new Response('Not found', { status: 404 })
   try {
     // Check existence before the cache so deleting a game also removes playback.
-    const version = await findVersion(match[1]!)
+    const version = await env.DB.prepare('SELECT id, upstream_url, manifest_json, bytes FROM game_versions WHERE id = ?')
+      .bind(match[1]!)
+      .first<AssetVersion>()
+    if (!version) throw new CreatorError('That version does not belong to this game.')
     const files = (JSON.parse(version.manifest_json) as { files: Record<string, string> }).files
     if (!Object.hasOwn(files, path)) return new Response('Not found', { status: 404 })
+    const etag = `"${files[path]}"`
+    if (request.headers.get('if-none-match') === etag) {
+      const headers = new Headers({ 'cache-control': 'public, max-age=31536000, immutable', etag })
+      applyAssetPolicy(headers, url.origin, version.id)
+      return new Response(null, { status: 304, headers })
+    }
     const cacheKey = new Request(`${url.origin}${versionBase(version.id)}${path}`)
     const cache = typeof caches === 'undefined' ? undefined : await caches.open('bitgames-verified-assets')
     let response = await cache?.match(cacheKey)
@@ -64,17 +86,12 @@ export async function serveGameAsset(request: Request, ctx?: Pick<ExecutionConte
       response = new Response(body, { headers: {
         'content-type': MIME[path.split('.').at(-1)!] ?? 'application/octet-stream',
         'cache-control': 'public, max-age=31536000, immutable',
-        'etag': `"${files[path]}"`,
+        etag,
       } })
       if (cache && ctx) ctx.waitUntil(cache.put(cacheKey, response.clone()))
     }
-    // Policy comes from current server code even when the verified bytes are cached.
     const headers = new Headers(response.headers)
-    headers.set('content-security-policy', `${gameCsp(url.origin + versionBase(version.id), url.origin)}; sandbox allow-scripts allow-pointer-lock`)
-    headers.set('allow-csp-from', '*')
-    headers.set('access-control-allow-origin', '*')
-    headers.set('x-content-type-options', 'nosniff')
-    headers.set('referrer-policy', 'no-referrer')
+    applyAssetPolicy(headers, url.origin, version.id)
     if (request.method === 'HEAD') await response.body?.cancel()
     return new Response(request.method === 'HEAD' ? null : response.body, { headers })
   } catch (error) {

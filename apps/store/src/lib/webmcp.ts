@@ -24,6 +24,10 @@ function modelContext(): ModelContext | undefined {
   return mc?.registerTool ? mc : undefined
 }
 
+export function hasModelContext(): boolean {
+  return modelContext() !== undefined
+}
+
 /** Registers the tools until `signal` aborts. Does nothing in browsers without WebMCP. */
 export function registerTools(tools: WebMcpTool<never>[], signal: AbortSignal) {
   const mc = modelContext()

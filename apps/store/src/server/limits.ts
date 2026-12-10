@@ -28,6 +28,22 @@ export function isPreviewToken(token: string): boolean {
   return /^[a-f0-9]{32}$/.test(token)
 }
 
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
+
+export function isUuid(value: unknown): value is string {
+  return typeof value === 'string' && UUID.test(value)
+}
+
+export function expectRecord(input: unknown): Record<string, unknown> {
+  if (!input || typeof input !== 'object' || Array.isArray(input)) throw new Error('Invalid request.')
+  return input as Record<string, unknown>
+}
+
+export function expectString(value: unknown, min: number, max: number, label = 'value'): string {
+  if (typeof value !== 'string' || value.length < min || value.length > max) throw new Error(`Invalid ${label}.`)
+  return value
+}
+
 export function isFilePath(path: string): boolean {
   return FILE_PATH.test(path) && !path.includes('..') && path.length <= 200
 }

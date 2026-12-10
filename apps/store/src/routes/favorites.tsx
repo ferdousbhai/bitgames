@@ -1,11 +1,11 @@
 import { createFileRoute, Link } from '@tanstack/react-router'
-import { useLiveQuery } from '@tanstack/react-db'
 import { Empty, GameGrid, Loading } from '#/components/GameShelf'
-import { gamesCollection } from '#/lib/collections'
+import { loadCatalog } from '#/lib/catalog'
+import { useCatalog } from '#/lib/collections'
 import { useGamePreferences } from '#/lib/use-game-preferences'
 
 export const Route = createFileRoute('/favorites')({
-  loader: () => gamesCollection.preload(),
+  loader: () => loadCatalog(),
   head: () => ({ meta: [{ title: 'Favorites · BitGames' }] }),
   component: Favorites,
   pendingComponent: Loading,
@@ -13,8 +13,10 @@ export const Route = createFileRoute('/favorites')({
 
 function Favorites() {
   const { favorites, hidden } = useGamePreferences()
-  const { data } = useLiveQuery({ query: (q) => q.from({ g: gamesCollection }) })
-  const games = data.filter((game) => favorites.includes(game.id) && !hidden.includes(game.id))
+  const data = useCatalog(Route.useLoaderData())
+  const favoriteSet = new Set(favorites)
+  const hiddenSet = new Set(hidden)
+  const games = data.filter((game) => favoriteSet.has(game.id) && !hiddenSet.has(game.id))
   return <>
     <h1 className="mt-6 text-4xl font-bold">❤️ Favorites</h1>
     <p className="mt-2 mb-5 text-lg text-ink-soft">Your choices are saved in this browser.</p>

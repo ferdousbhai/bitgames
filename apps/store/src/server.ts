@@ -22,8 +22,8 @@ const ROOM_PATH = /^\/rooms\/([a-z0-9-]{1,64})\/(\d{1,2}-\d{1,2}-\d{1,2}|listed\
 const NEARBY_PATH = /^\/nearby\/([a-z0-9-]{1,64})$/
 
 /** Only pages served by this site may connect, so other sites can't use these as a free relay. */
-function sameOrigin(request: Request): boolean {
-  return request.headers.get('origin') === new URL(request.url).origin
+function sameOrigin(request: Request, origin: string): boolean {
+  return request.headers.get('origin') === origin
 }
 
 /** The address the request came from. */
@@ -37,8 +37,8 @@ function requestIp(request: Request): string {
  * public address, but a list only shows a host's animal, and joining from it
  * still needs the host's tap.
  */
-async function nearbyFor(request: Request, gameId: string) {
-  const address = chosenAddress(requestIp(request), new URL(request.url).searchParams.get('addr'))
+async function nearbyFor(request: Request, url: URL, gameId: string) {
+  const address = chosenAddress(requestIp(request), url.searchParams.get('addr'))
   const name = address && (await nearbyKey(gameId, address))
   // The binding names the class by string, so its RPC methods aren't inferred.
   const lists = env.NEARBY as DurableObjectNamespace<Nearby>
@@ -51,8 +51,8 @@ async function nearbyFor(request: Request, gameId: string) {
  * in. /rooms/<gameId>/listed/<listing>?addr=... finds the room behind a nearby
  * listing, and the host must let the device in.
  */
-async function handleRoom(request: Request, gameId: string, target: string): Promise<Response> {
-  if (!sameOrigin(request)) return new Response('Forbidden', { status: 403 })
+async function handleRoom(request: Request, url: URL, gameId: string, target: string): Promise<Response> {
+  if (!sameOrigin(request, url.origin)) return new Response('Forbidden', { status: 403 })
   if (!isGameId(gameId)) return new Response('Not found', { status: 404 })
   if (!(await allowedByIp(env.ROOM_LIMITER, requestIp(request) || 'unknown'))) {
     return new Response('Too many rooms', { status: 429 })
@@ -60,7 +60,7 @@ async function handleRoom(request: Request, gameId: string, target: string): Pro
   const listed = target.startsWith('listed/')
   let code = target
   if (listed) {
-    const nearby = await nearbyFor(request, gameId)
+    const nearby = await nearbyFor(request, url, gameId)
     const found = nearby && (await nearby.codeFor(target.slice('listed/'.length)))
     if (!found) return new Response('That game has ended', { status: 404 })
     code = found
@@ -74,41 +74,46 @@ async function handleRoom(request: Request, gameId: string, target: string): Pro
 }
 
 /** /nearby/<gameId>?addr=<public address> upgrades to a WebSocket on that network's list of family games. */
-async function handleNearby(request: Request, gameId: string): Promise<Response> {
-  if (!sameOrigin(request)) return new Response('Forbidden', { status: 403 })
+async function handleNearby(request: Request, url: URL, gameId: string): Promise<Response> {
+  if (!sameOrigin(request, url.origin)) return new Response('Forbidden', { status: 403 })
   if (!isGameId(gameId)) return new Response('Not found', { status: 404 })
   if (!(await allowedByIp(env.NEARBY_LIMITER, requestIp(request) || 'unknown'))) {
     return new Response('Too many requests', { status: 429 })
   }
-  const nearby = await nearbyFor(request, gameId)
+  const nearby = await nearbyFor(request, url, gameId)
   if (!nearby) return new Response('Network not recognised', { status: 422 })
   return nearby.fetch(request)
 }
 
 const entry = createServerEntry({
   fetch(request, opts) {
-    const { pathname } = new URL(request.url)
-    const room = ROOM_PATH.exec(pathname)
-    if (room) return handleRoom(request, room[1]!, room[2]!)
-    const nearby = NEARBY_PATH.exec(pathname)
-    if (nearby) return handleNearby(request, nearby[1]!)
     return handler.fetch(request, opts)
   },
 })
 
+const NON_DOCUMENT_PATHS = new Set(['/mcp', '/api/review', '/llms.txt', '/llms-full.txt'])
+
 export default {
   ...entry,
   fetch(request: Request, _env: Env, ctx: ExecutionContext) {
-    const { pathname } = new URL(request.url)
-    if (pathname.startsWith('/game-assets/')) return serveGameAsset(request, ctx)
+    const url = new URL(request.url)
+    const { pathname } = url
+    if (pathname.startsWith('/game-assets/')) return serveGameAsset(request, ctx, url)
     // Talking characters (src/server/talk.ts): only BitGames pages may ask.
     if (pathname === '/api/talk' || pathname === '/api/talk/pass') {
-      if (!sameOrigin(request)) return Promise.resolve(new Response('Forbidden', { status: 403 }))
+      if (!sameOrigin(request, url.origin)) return Promise.resolve(new Response('Forbidden', { status: 403 }))
       return pathname === '/api/talk' ? handleTalk(request, ctx) : handleTalkPass(request)
+    }
+    const room = ROOM_PATH.exec(pathname)
+    if (room) return handleRoom(request, url, room[1]!, room[2]!)
+    const nearby = NEARBY_PATH.exec(pathname)
+    if (nearby) return handleNearby(request, url, nearby[1]!)
+    if (pathname.startsWith('/_serverFn/') || NON_DOCUMENT_PATHS.has(pathname)) {
+      return entry.fetch(request)
     }
     // Each page's inline scripts carry this nonce (router.tsx), and its CSP allows only them.
     const nonce = cspNonce()
-    return Promise.resolve(entry.fetch(request, { context: { nonce } })).then((response) => secureDocument(response, nonce, new URL(request.url).origin))
+    return Promise.resolve(entry.fetch(request, { context: { nonce } })).then((response) => secureDocument(response, nonce, url.origin))
   },
   /** Every few minutes: re-check one published game's files (see recheckLive). */
   scheduled(_controller: ScheduledController, _env: Env, ctx: ExecutionContext) {

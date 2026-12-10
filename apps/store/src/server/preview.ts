@@ -1,9 +1,13 @@
 import { createServerFn } from '@tanstack/react-start'
-import { z } from 'zod'
-import { isPreviewToken } from './limits'
+import { expectRecord, isPreviewToken, isUuid } from './limits'
 import { findPreviewGame } from './preview-lookup'
 
 /** The game behind a preview token, for the /try page. */
 export const getPreview = createServerFn({ method: 'GET' })
-  .validator(z.object({ token: z.string().refine(isPreviewToken), submissionId: z.string().uuid().optional() }))
+  .validator((input: unknown): { token: string; submissionId?: string } => {
+    const data = expectRecord(input)
+    if (typeof data.token !== 'string' || !isPreviewToken(data.token)) throw new Error('Invalid preview token.')
+    if (data.submissionId !== undefined && !isUuid(data.submissionId)) throw new Error('Invalid submission id.')
+    return { token: data.token, submissionId: data.submissionId }
+  })
   .handler(({ data }) => findPreviewGame(data.token, data.submissionId))

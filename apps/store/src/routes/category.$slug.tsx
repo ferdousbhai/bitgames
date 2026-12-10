@@ -1,29 +1,25 @@
 import { createFileRoute, notFound } from '@tanstack/react-router'
-import { createIsomorphicFn } from '@tanstack/react-start'
-import { eq, useLiveQuery } from '@tanstack/react-db'
+import { useMemo } from 'react'
 import { CategoryBar } from '#/components/CategoryBar'
 import { Empty, GameGrid, Loading } from '#/components/GameShelf'
 import { TOGETHER, findCategory } from '#/lib/categories'
 import { useGamePreferences } from '#/lib/use-game-preferences'
-import { gamesCollection } from '#/lib/collections'
+import { loadCatalog } from '#/lib/catalog'
+import { useCatalog } from '#/lib/collections'
 import { shareMeta } from '#/lib/share'
-
-// Games load in the browser; the server only needs the category for the page's title and preview.
-const preloadGames = createIsomorphicFn()
-  .server(async () => {})
-  .client(() => gamesCollection.preload())
 
 export const Route = createFileRoute('/category/$slug')({
   loader: async ({ params }) => {
-    const category = findCategory(params.slug)
-    if (!category) throw notFound()
-    await preloadGames()
-    return category
+    if (!findCategory(params.slug)) throw notFound()
+    return loadCatalog()
   },
-  ssr: 'data-only',
-  head: ({ loaderData }) => {
-    const together = loaderData?.slug === TOGETHER.slug
-    const name = loaderData?.name ?? 'Games'
+  head: ({ loaderData, params }) => {
+    const category = findCategory(params.slug)
+    const together = category?.slug === TOGETHER.slug
+    const name = category?.name ?? 'Games'
+    const firstCover = loaderData
+      ?.filter((g) => (together ? g.together : g.category === category?.slug))
+      .sort((a, b) => b.plays - a.plays)[0]?.cover
     return {
       meta: shareMeta({
         title: `${together ? name : `${name} games`} · BitGames`,
@@ -31,6 +27,7 @@ export const Route = createFileRoute('/category/$slug')({
           ? 'Games to play side by side on two screens. Bright, simple games for kids. No ads, just play.'
           : `Bright, simple ${name.toLowerCase()} games for kids. No ads, just play.`,
       }),
+      links: firstCover ? [{ rel: 'preload', as: 'image', href: firstCover, fetchPriority: 'high' }] : [],
     }
   },
   component: CategoryPage,
@@ -38,17 +35,18 @@ export const Route = createFileRoute('/category/$slug')({
 })
 
 function CategoryPage() {
-  const category = Route.useLoaderData()
+  const { slug } = Route.useParams()
+  const category = findCategory(slug)!
+  const initialGames = Route.useLoaderData()
   const { hidden } = useGamePreferences()
-  const { data: allGames } = useLiveQuery({
-    query: (q) =>
-      q
-        .from({ g: gamesCollection })
-        .where(({ g }) => (category.slug === TOGETHER.slug ? eq(g.together, true) : eq(g.category, category.slug)))
-        .orderBy(({ g }) => g.plays, 'desc'),
-  })
+  const allGames = useCatalog(initialGames)
 
-  const games = allGames.filter((game) => !hidden.includes(game.id))
+  const games = useMemo(() => {
+    const hiddenSet = hidden.length ? new Set(hidden) : null
+    return allGames
+      .filter((g) => (category.slug === TOGETHER.slug ? g.together : g.category === category.slug) && (!hiddenSet || !hiddenSet.has(g.id)))
+      .sort((a, b) => b.plays - a.plays)
+  }, [allGames, category.slug, hidden])
 
   return (
     <>

@@ -4,10 +4,10 @@
  *
  * Fragment payload: fragmentID(8) index(2) total(2) originalType(1) chunk
  */
-import { concatBytes, randomBytes, toHex } from "./bytes.js";
-import { maxFrameBytes } from "./limits.js";
-import { MessageType } from "./messageType.js";
-import { type Packet, decodePacket, encodePacket, isBroadcast } from "./packet.js";
+import { concatBytes, randomBytes, toHex } from "./bytes.ts";
+import { maxFrameBytes } from "./limits.ts";
+import { MessageType } from "./messageType.ts";
+import { type Packet, decodePacket, encodePacket, isBroadcast } from "./packet.ts";
 
 const FRAGMENT_HEADER_SIZE = 13;
 const MIN_CHUNK_SIZE = 64;

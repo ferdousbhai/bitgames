@@ -5,7 +5,7 @@
  */
 
 /** The most public addresses a device may name besides the one it connects from. */
-export const MAX_ADDRESSES = 4
+const MAX_ADDRESSES = 4
 
 /** An IPv4 address as four numbers, or null. */
 function ipv4(ip: string): number[] | null {

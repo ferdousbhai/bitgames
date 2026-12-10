@@ -1,8 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { env } from 'cloudflare:workers'
 import { authenticate } from '#/server/creators'
-import { createMcpServer } from '#/server/mcp'
-import { serveMcp } from '#/server/mcp-http'
 
 const unauthorized = () =>
   Response.json(
@@ -17,6 +15,8 @@ async function handle(request: Request) {
     return Response.json({ error: 'Too many requests. Wait a minute and try again.' }, { status: 429 })
   }
 
+  // Lazy-load MCP SDK + schema machinery so store page requests never pay its startup cost.
+  const [{ createMcpServer }, { serveMcp }] = await Promise.all([import('#/server/mcp'), import('#/server/mcp-http')])
   return serveMcp(createMcpServer(creatorId, new URL(request.url).origin), request)
 }
 

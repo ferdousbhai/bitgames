@@ -37,7 +37,7 @@ export const DAILY_REPLIES = { device: 500, network: 2000 } as const
  * reached, and anything else on the account using Workers AI, may take it slightly over).
  */
 export const DAILY_NEURONS = 10_000
-export const PASS_COOKIE = 'bg_talk'
+const PASS_COOKIE = 'bg_talk'
 
 interface TalkRequest {
   gameId: string

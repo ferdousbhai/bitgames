@@ -9,7 +9,7 @@ import { GAME_CSP_HEADER } from '../lib/site.ts'
 import { isGameId } from './limits.ts'
 
 /** The `cf` version the project is known to deploy with. */
-export const DEPLOY_TOOLS = { cf: '1.0.0' }
+const DEPLOY_TOOLS = { cf: '1.0.0' }
 
 export const MANIFEST_FILE = 'bitgames.json'
 

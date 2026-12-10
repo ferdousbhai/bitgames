@@ -7,7 +7,7 @@
  *   senderID(8) [recipientID(8)] [routeCount(1) + hops(8 each), v2 only]
  *   [originalSize(2|4) if compressed] payload [signature(64)]
  */
-import { compress, decompress, shouldCompress } from "./compression.js";
+import { compress, decompress, shouldCompress } from "./compression.ts";
 import {
   MAX_DEFLATE_RATIO,
   MAX_FRAMED_FILE_BYTES,
@@ -17,9 +17,9 @@ import {
   V1_HEADER_SIZE,
   V2_HEADER_SIZE,
   maxPayloadBytes,
-} from "./limits.js";
-import { BLOCK_SIZES, optimalBlockSize, pad, unpad } from "./padding.js";
-import { bytesEqual, fixedSize } from "./bytes.js";
+} from "./limits.ts";
+import { BLOCK_SIZES, optimalBlockSize, pad, unpad } from "./padding.ts";
+import { bytesEqual, fixedSize } from "./bytes.ts";
 
 export const Flags = {
   hasRecipient: 0x01,

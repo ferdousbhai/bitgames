@@ -1,13 +1,13 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { ilike, or, useLiveQuery } from '@tanstack/react-db'
-import { z } from 'zod'
+import { useMemo } from 'react'
 import { Empty, GameGrid, Loading } from '#/components/GameShelf'
 import { useGamePreferences } from '#/lib/use-game-preferences'
-import { gamesCollection } from '#/lib/collections'
+import { loadCatalog } from '#/lib/catalog'
+import { useCatalog } from '#/lib/collections'
 
 export const Route = createFileRoute('/search')({
-  validateSearch: z.object({ q: z.string().catch('') }),
-  loader: () => gamesCollection.preload(),
+  validateSearch: (search: Record<string, unknown>) => ({ q: typeof search.q === 'string' ? search.q : '' }),
+  loader: () => loadCatalog(),
   head: () => ({ meta: [{ title: 'Find a game · BitGames' }] }),
   component: SearchPage,
   pendingComponent: Loading,
@@ -16,17 +16,20 @@ export const Route = createFileRoute('/search')({
 function SearchPage() {
   const { q } = Route.useSearch()
   const term = q.trim()
-  const pattern = `%${term.replace(/[%_]/g, '')}%`
+  const lower = term.toLowerCase()
   const { hidden } = useGamePreferences()
-  const { data: allGames } = useLiveQuery({
-    query: (query) =>
-      query
-        .from({ g: gamesCollection })
-        .where(({ g }) => or(ilike(g.title, pattern), ilike(g.tagline, pattern)))
-        .orderBy(({ g }) => g.plays, 'desc'),
-  })
+  const allGames = useCatalog(Route.useLoaderData())
 
-  const games = allGames.filter((game) => !hidden.includes(game.id))
+  const games = useMemo(() => {
+    const hiddenSet = hidden.length ? new Set(hidden) : null
+    return allGames
+      .filter(
+        (g) =>
+          (!hiddenSet || !hiddenSet.has(g.id)) &&
+          (!lower || g.title.toLowerCase().includes(lower) || g.tagline.toLowerCase().includes(lower)),
+      )
+      .sort((a, b) => b.plays - a.plays)
+  }, [allGames, hidden, lower])
 
   return (
     <>

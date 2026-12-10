@@ -80,7 +80,14 @@ function latencyClass(v: number | undefined): string {
 
 function render() {
   if (stats.size === 0) {
-    peersEl.innerHTML = `<tr><td colspan="10" style="text-align:left;color:var(--muted)">No peers yet. Open this page on another device with room "${roomInput.value}".</td></tr>`;
+    peersEl.innerHTML = "";
+    const row = document.createElement("tr");
+    const cell = document.createElement("td");
+    cell.colSpan = 10;
+    cell.style.cssText = "text-align:left;color:var(--muted)";
+    cell.textContent = `No peers yet. Open this page on another device with room "${roomInput.value}".`;
+    row.appendChild(cell);
+    peersEl.appendChild(row);
     return;
   }
   peersEl.innerHTML = "";
