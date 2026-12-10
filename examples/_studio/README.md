@@ -1,6 +1,6 @@
 # BitGames example tooling
 
-Shared scripts for the twelve curated original games listed in `catalogue.mjs` (see [the polish handoff](../../docs/POLISH_HANDOFF.md)).
+Shared scripts for the twelve curated original games listed in `catalogue.mjs` (see [AGENTS.md](../../AGENTS.md) for design and touch-safety rules).
 
 - `build.mjs` refreshes each game's shipment manifest (`public/bitgames.json`) with its `bitgames.mjs` and regenerates `examples/catalogue/games.json` and `examples/CATALOGUE.md`.
 - `serve.mjs` previews the local catalogue and games at `http://localhost:4173` (override the port with `EXAMPLES_PORT`).

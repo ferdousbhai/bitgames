@@ -103,7 +103,7 @@ Run `pnpm examples:serve` and open http://localhost:4173 to browse the twelve or
 - `pnpm examples:assets <game-id>` rebuilds a game's assets with Blender CLI; `pnpm examples:build` packages the originals.
 - `pnpm examples:check` builds and validates the example games and tooling.
 
-See [the studio guide](examples/_studio/README.md) for tooling details and [the polish handoff](docs/POLISH_HANDOFF.md) for quality and touch-safety rules.
+See [the studio guide](examples/_studio/README.md) for tooling details and [AGENTS.md](AGENTS.md) for quality and touch-safety rules.
 
 ## Crash Racers
 

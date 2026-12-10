@@ -2,14 +2,26 @@
 
 Work on `main`, the canonical branch.
 
-The catalogue is the twelve original games in `examples/`, plus games the owner releases from other repos (for example Talking Pals from the `games` repo). Read [docs/POLISH_HANDOFF.md](docs/POLISH_HANDOFF.md) before editing examples, and keep it current when handing off. Never recreate or republish retired games.
+The catalogue is the twelve original games in `examples/`, plus games the owner releases from other repos (for example Talking Pals from the `games` repo). Never recreate or republish retired games.
 
 Fun comes first. Each game must make sense to a non-reading 3–8-year-old within seconds, without instruction:
 - no quizzes, missions or learning tasks
-- no instruction text on screen
+- no words on screen (a logo is fine) and no text-to-speech
 - pictures, big ▶ buttons and playful sound effects instead
 
 Lively, juicy play is welcome; avoid manipulative hooks (strobe flashing, reward spam, frantic timers, nagging).
+
+## Touch safety
+
+Small children mash, rest a palm and press several fingers at once. None of that may exit, mute, end a round or skip a payoff screen.
+
+- 🏠, 🔊, 🎵 and other "leave" or "finish" buttons are **press-and-hold** with a filling ring.
+- A hold may start only when exactly **one pointer is down in the whole document**. Any other pointerdown cancels it, and no new hold starts until every finger lifts.
+- After a hold fires, **swallow that finger's lift click**, so it cannot press a button on the next screen.
+- Never persist a mute. During play, Escape and M must not exit or mute; outside play (on the menu and results screens), Enter or Space may start or replay a round, a deliberate tap on ▶, 🔁 or 🗺 may navigate, Escape may return to the title, and M may toggle an unsaved mute.
+- Holds are only for leaving or settings. A button that moves play forward (like Cake Stack's 🕯️) must answer a plain tap; guard it against mashing by keeping it inactive for a moment rather than requiring a hold, which leaves tapping children stuck.
+
+Check these rules by hand against a local preview (`EXAMPLES_PORT=4213 node examples/_studio/serve.mjs`): mashing, three-finger palms, a finger held on a button while a hand rests on the canvas, quick taps on Escape, M, Backspace and random keys during play, and Enter or Space (quick, repeated or held) on a hold button left focused by a short tap. Also confirm that no words appear and no speech is spoken.
 
 ## Blender assets
 
@@ -27,7 +39,7 @@ Rebuild only affected games and keep CPU rendering bounded (the builder uses eig
 
 ## Parallel polish
 
-When the owner requests parallel work, give each agent one original game and explicit ownership of its files. One coordinator handles shared code (`examples/_studio/`), catalogue edits, builds, commits, publishing and store seeding. Workers report game-specific evidence and must not overwrite another worker's changes. Record each game's pass in `docs/polish/<game-id>.md`, one living file per game.
+When the owner requests parallel work, give each agent one original game and explicit ownership of its files. One coordinator handles shared code (`examples/_studio/`), catalogue edits, builds, commits, publishing and store seeding. Workers report game-specific evidence and must not overwrite another worker's changes.
 
 ## Code map
 
