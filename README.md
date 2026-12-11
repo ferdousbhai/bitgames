@@ -1,5 +1,10 @@
 # BitGames
 
+> **Retired on 2026-12-11.** BitGames is no longer developed and `bitgames.store` has been
+> taken down. Local browser games live directly in Omarchy's Game Vibes (`omarchy-make-game`)
+> or standalone HTML folders, and shareable AI mini-apps are covered by Google Labs tools
+> without running a hosted game store. The code stays here as history.
+
 A web game store built on BitChat's technology. Games are made with Blender and three.js by people's own AI agents, run on each creator's own Cloudflare account, and are shipped through the creator MCP and reviewed through a skill and CLI.
 
 ## Layout
